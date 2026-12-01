@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chess Arena</title>
+<meta name="description" content="Chess Arena by AKK Technologies: free online and offline chess with puzzles and game review.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#04222a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chess Arena">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#04222a;--fg:#f3ead2;--card:#4a210c;--mut:#c9b48a;--acc:#e8a820;--on:#2a1200;--line:#c98f1a;--hl:rgba(255,214,60,.45);color-scheme:dark}
@@ -38,7 +47,7 @@ button{font:inherit;cursor:pointer}
 .sq.sl i{animation:lift .2s ease-out forwards}.sq b{animation:pop .18s ease-out}.sq.ck i{animation:shake .4s 2}
 .sq.bf::after{content:"";position:absolute;inset:8%;border-radius:50%;border:4px solid rgba(255,200,60,.95);animation:burst .5s ease-out forwards;pointer-events:none;z-index:6}
 #home,#game{animation:fade .35s}.box{animation:boxin .35s cubic-bezier(.2,1.3,.4,1)}#ov{animation:fade .25s}#st.think{animation:blink 1s infinite}
-#pm,#dg,#rg,#on{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:6;padding:20px;animation:fade .25s}.pr{display:flex;gap:10px;justify-content:center}.box .pr button{width:64px;height:64px;padding:6px;margin:0;border-radius:12px;background:var(--bg);border:2px solid var(--line)}.pr i{display:block;width:100%;height:100%}.pr svg{width:100%;height:100%;overflow:visible;stroke-width:2.5;stroke-linejoin:round}.pr .w svg{fill:url(#lw);stroke:#4a443a}.rb{width:min(440px,100%);max-height:84vh;overflow-y:auto;text-align:left}.rb h2{margin:0 0 6px;font-size:22px}.rb h4{margin:14px 0 2px;color:var(--acc);font-size:15px}.rb ul{margin:4px 0;padding-left:18px;font-size:14px;line-height:1.45}#dt{white-space:pre-line}#oj{width:100%;padding:13px;margin-top:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:18px;text-align:center;letter-spacing:4px;text-transform:uppercase}#om{min-height:20px;margin-top:8px;font-size:13px}.pr .b svg{fill:url(#lb);stroke:rgba(14,16,20,.9);stroke-width:2.4}
+#pm,#dg,#rg,#on,#cd{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:6;padding:20px;animation:fade .25s}.pr{display:flex;gap:10px;justify-content:center}.box .pr button{width:64px;height:64px;padding:6px;margin:0;border-radius:12px;background:var(--bg);border:2px solid var(--line)}.pr i{display:block;width:100%;height:100%}.pr svg{width:100%;height:100%;overflow:visible;stroke-width:2.5;stroke-linejoin:round}.pr .w svg{fill:url(#lw);stroke:#4a443a}.rb{width:min(440px,100%);max-height:84vh;overflow-y:auto;text-align:left}.rb h2{margin:0 0 6px;font-size:22px}.rb h4{margin:14px 0 2px;color:var(--acc);font-size:15px}.rb ul{margin:4px 0;padding-left:18px;font-size:14px;line-height:1.45}#dt{white-space:pre-line}#oj{width:100%;padding:13px;margin-top:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:18px;text-align:center;letter-spacing:4px;text-transform:uppercase}#om{min-height:20px;margin-top:8px;font-size:13px}.pr .b svg{fill:url(#lb);stroke:rgba(14,16,20,.9);stroke-width:2.4}
 .ctl button{transition:transform .12s}.ctl button:active{transform:scale(.9)}#ht{animation:glow 2.4s infinite}
 .sq i{position:relative;display:block;width:96%;height:96%;font-style:normal}.sq i svg{width:100%;height:100%;overflow:visible;stroke-width:2.5;stroke-linejoin:round}
 .sq i.w{filter:drop-shadow(0 4px 3px rgba(0,0,0,.6))}.sq i.w svg{fill:url(#lw);stroke:#4a443a}
@@ -80,7 +89,18 @@ button{font:inherit;cursor:pointer}
 #rvan{margin:8px 2px}#rvan .pb{height:8px;border-radius:5px;background:rgba(0,0,0,.45);border:1px solid var(--line);overflow:hidden}#rvan .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a14a1b,#f0b429);transition:width .15s}#rvpt{margin-top:6px;font-size:13px;color:var(--mut);text-align:center}
 .rvs{display:flex;gap:8px;margin:8px 0}.rvs>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}.rvs small{display:block;color:var(--mut);font-size:12px}.rvs b{display:block;font-size:28px;color:var(--acc);margin:2px 0 6px}.rvs p{margin:2px 0;font-size:13px;text-align:left;display:flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--cc);display:inline-block}
-.c-best{--cc:#6cc04a}.c-good{--cc:#9bbf5a}.c-inacc{--cc:#e6c229}.c-mistake{--cc:#f0912d}.c-blunder{--cc:#e04545}.c-forced{--cc:#9a9a9a}
+.c-brilliant{--cc:#26c2a3}.c-great{--cc:#5c8bb0}.c-best{--cc:#81b64c}.c-excellent{--cc:#96bc4b}.c-good{--cc:#97af8b}.c-book{--cc:#a88865}.c-inacc{--cc:#f7c631}.c-mistake{--cc:#ffa459}.c-miss{--cc:#ff7769}.c-blunder{--cc:#fa412d}.c-forced{--cc:#97af8b}
+.coach{display:flex;gap:10px;align-items:flex-start;margin:10px 2px}.coach .cav{flex:none;width:52px;height:52px}.coach p{margin:0;flex:1;background:#f6f1e3;color:#2a1a0c;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.35;position:relative}
+.coach p::before{content:"";position:absolute;left:-7px;top:16px;border:7px solid transparent;border-left:0;border-right-color:#f6f1e3}
+.rvg{display:block;width:100%;height:84px;border-radius:10px;border:1px solid var(--line);cursor:pointer;background:#26231e}
+.rt{margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px}
+.rr{display:grid;grid-template-columns:1fr 66px 36px 66px;align-items:center;gap:4px;padding:7px 0;font-size:15px}.rr+.rr{border-top:1px solid rgba(201,143,26,.18)}
+.rr>span{font-weight:700}.rr>b{text-align:center;font-size:19px;color:var(--cc,var(--fg))}.rr .ic{width:28px;height:28px;border-radius:50%;background:var(--cc);color:#fff;font:800 12px/28px system-ui,sans-serif;text-align:center;justify-self:center;font-style:normal}
+.rr.hd b{font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr .av2 svg{width:30px;height:30px;overflow:visible}.rr .av2{justify-self:center;width:40px;height:40px;border-radius:8px;background:#e9e3d3;display:flex;align-items:center;justify-content:center;color:#3a2a14;font-weight:800}
+.rr .accw,.rr .accb{border-radius:8px;padding:6px 0;font-size:20px}.rr .accw{background:#f3efe4;color:#1d1b16}.rr .accb{background:#3b3631;color:#f3efe4}
+.rr.more{display:block;text-align:center;padding:4px 0}.rr.more button{background:none;border:0;color:var(--mut);font-size:13px}
+#rvop{text-align:center;color:var(--mut);font-size:13px;margin:6px 0}.go{display:block;width:100%;margin:12px 0 6px;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#8bc34a,#5f9a2e);color:#fff;font-size:19px;font-weight:800;box-shadow:0 4px 0 #3f6d1c}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #3f6d1c}
 .rvbw{display:flex;gap:6px;margin-top:6px}.evb{width:14px;align-self:stretch;border-radius:4px;background:#262626;border:1px solid var(--line);position:relative;overflow:hidden}.evb i{position:absolute;left:0;right:0;background:#f3f3f3;transition:height .3s}
 #rw{flex:1;position:relative;min-width:0}#ra{position:absolute;inset:11px;width:calc(100% - 22px);height:calc(100% - 22px);pointer-events:none;z-index:3}
 .sq s.bdg{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 3px;border-radius:10px;background:var(--cc);color:#fff;font:800 11px/20px system-ui,sans-serif;text-align:center;text-decoration:none;z-index:4;box-shadow:0 1px 3px rgba(0,0,0,.5)}
@@ -111,6 +131,20 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 .acct .nm{flex:1;min-width:0}.acct .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acct .nm small{color:var(--mut);font-size:12px}
 .gbtn{display:flex;align-items:center;gap:8px;flex:none;padding:9px 12px;border-radius:10px;border:0;background:#fff;color:#1f1f1f;font-size:14px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .gbtn svg{width:18px;height:18px}.obtn{flex:none;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:13px}
+.pl{display:flex;flex-direction:column;gap:3px;min-width:0}.cap{display:flex;align-items:center;flex-wrap:wrap;min-height:18px}
+.cap i{display:inline-block;width:19px;height:19px;margin-right:-6px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}.cap i svg{width:100%;height:100%;overflow:visible;stroke-width:3.2;stroke-linejoin:round}
+.cap i.w svg{fill:#f2f2f2;stroke:#2a2a2a}.cap i.b svg{fill:#5a5a5a;stroke:#141414}.cap .gp{width:10px}.cap em{font-style:normal;font-size:13px;font-weight:800;color:var(--mut);margin-left:6px}
+.nbdg{display:inline-block;min-width:22px;height:22px;padding:0 6px;margin-left:8px;border-radius:11px;background:#d62b2b;color:#fff;font:800 13px/22px system-ui,sans-serif;text-align:center;font-style:normal;vertical-align:middle}
+#fr{animation:fade .35s}.frcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}.frcard small{color:var(--mut);font-size:12px;display:block;margin-bottom:6px}
+.fcode{font:800 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:6px;color:var(--acc);text-align:center;margin:4px 0 10px}
+.frrow{display:flex;gap:8px}.frrow input{flex:1;min-width:0;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:17px;letter-spacing:3px;text-transform:uppercase;text-align:center}
+.fbtn{padding:10px 14px;border-radius:10px;border:0;background:var(--acc);color:var(--on);font-size:14px;font-weight:700;flex:none}.fbtn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}.fbtn:disabled{opacity:.55}
+.fitem{display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.fav{width:42px;height:42px;border-radius:50%;flex:none;object-fit:cover;background:#e9e3d3;color:#3a2a14;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;border:2px solid var(--line)}
+.finfo{flex:1;min-width:0}.finfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.finfo small{color:var(--mut);font-size:12px}.on1{color:#7fd36b!important}.on1::before{content:"● "}.off1::before{content:"○ "}
+.fx{background:none;border:0;color:var(--mut);font-size:20px;padding:4px 6px;flex:none}#fr h3{margin:18px 0 4px}#frMsg{min-height:18px;margin-top:8px;font-size:13px}
+#cd .chips{justify-content:center;margin:6px 0 12px}#cd .mut{margin-top:6px}
+#cd .box .chip{width:auto;margin:0;padding:8px 12px;border-radius:20px;background:var(--bg);color:var(--fg);border:1px solid var(--line);font-size:14px}#cd .box .chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}#frbk{left:4px}
 </style>
 </head>
 <body>
@@ -210,7 +244,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <div id="home">
 <div class="hdr">♞ CHESS ARENA</div>
 <div id="acct" class="acct" hidden><span id="acAv" class="av">👤</span><img id="acImg" alt="" hidden referrerpolicy="no-referrer"><div class="nm"><b id="acName">Guest</b><small id="acSub">Sign in to keep your name</small></div><button id="acIn" class="gbtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Sign in</button><button id="acOut" class="obtn" hidden>Sign out</button></div>
-<p class="mut">100% free · works offline</p>
+<p class="mut">100% free · play online &amp; offline</p>
 <h3>Time control</h3><div class="chips" id="tcs"></div>
 <h3>Piece design</h3><div class="chips" id="pds"></div>
 <h3>Piece colours</h3><div class="chips" id="pss"></div>
@@ -222,25 +256,46 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <button class="big" data-m="puzzle">🧩 Puzzles (find the mate)</button>
 <button class="big" id="rvb" disabled>📊 Review last game</button>
 <button class="big" id="rl">📖 Rules of Chess</button>
-<button class="big" id="onb">🌐 Play online (friend)</button>
+<button class="big" id="onb">🌐 Play online</button>
+<button class="big" id="frb">👥 Friends &amp; challenges<em id="frBadge" class="nbdg" hidden>0</em></button>
+<button class="big" id="inst" hidden>📲 Install Chess Arena app</button>
 <button class="big" disabled>🏆 Tournaments: coming soon</button>
+</div>
+<div id="fr" hidden>
+<div class="hdr"><button class="hb" id="frbk">&#8249;</button><span>FRIENDS</span></div>
+<div id="frNeed" class="frcard" hidden><p style="margin:0 0 10px">Sign in with Google to add friends and send challenges.</p><button id="frIn" class="gbtn">Sign in with Google</button></div>
+<div id="frMain" hidden>
+<div class="frcard"><small>Your friend code</small><div class="fcode" id="myCode">······</div><button id="frShare" class="fbtn" style="width:100%">Share my code</button></div>
+<div class="frcard"><small>Add a friend by code</small><div class="frrow"><input id="frCode" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off"><button id="frAdd" class="fbtn">Add</button></div><div id="frMsg" class="mut"></div></div>
+<div id="frChW" hidden><h3>Challenges for you</h3><div id="frCh"></div></div>
+<div id="frReqW" hidden><h3>Friend requests</h3><div id="frReq"></div></div>
+<h3>Your friends</h3><div id="frList"></div>
+</div>
 </div>
 <div id="game" hidden>
 <div class="hdr"><button class="hb" id="bk">‹</button><span id="hd"></span><button class="hb" id="mt">🔊</button><button class="hb" id="rs">🏳</button></div>
-<div class="bar"><span id="nt"></span><span id="ct" class="clk"></span></div>
+<div class="bar"><span class="pl"><span id="nt"></span><span id="kt" class="cap"></span></span><span id="ct" class="clk"></span></div>
 <div id="bd"></div>
-<div class="bar"><span id="nb"></span><span id="cb" class="clk"></span></div>
+<div class="bar"><span class="pl"><span id="nb"></span><span id="kb" class="cap"></span></span><span id="cb" class="clk"></span></div>
 <div id="st"></div><div id="mv"></div>
 <div class="ctl"><div><button id="rt">↻</button><span>RESTART</span></div><div><button id="fl">⇅</button><span>FLIP</span></div><div><button id="un">↶</button><span>UNDO</span></div><div><button id="ht">💡<em id="hc">6</em></button><span>HINT</span></div></div>
 </div>
 
 <div id="rv" hidden>
 <div class="hdr"><button class="hb" id="rvbk">&#8249;</button><span>GAME REVIEW</span><button class="hb" id="rvfl">&#8645;</button></div>
+<div id="rvS">
 <div id="rvan"><div class="pb"><i id="rvpb"></i></div><div id="rvpt">Analysing…</div></div>
-<div class="rvs" id="rvsum" hidden></div>
-<div class="bar"><span id="rvt"></span></div>
+<div class="coach"><svg class="cav" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f0b429"/><circle cx="50" cy="50" r="43" fill="#5a2a0e"/><svg x="14" y="10" width="72" height="72" viewBox="0 0 100 100" style="overflow:visible"><use href="#s1-n" fill="#f3efe4" stroke="#2a1a0c" stroke-width="3"/></svg></svg><p id="rvmsg">Analysing your game…</p></div>
+<svg id="rvg2" class="rvg" viewBox="0 0 300 84" preserveAspectRatio="none"></svg>
+<div id="rvop"></div>
+<div id="rvtab"></div>
+<button id="rvgo" class="go">Start Review</button>
+<p class="rvnote">Analysis is done by the built-in engine on your device, so it is approximate. Ratings are rough estimates.</p>
+</div>
+<div id="rvM" hidden>
+<div class="bar"><span class="pl"><span id="rvt"></span><span id="rkt" class="cap"></span></span></div>
 <div class="rvbw"><div class="evb"><i id="evf"></i></div><div id="rw"><div id="rbd"></div><svg id="ra" viewBox="0 0 8 8"></svg></div></div>
-<div class="bar"><span id="rvb2"></span></div>
+<div class="bar"><span class="pl"><span id="rvb2"></span><span id="rkb" class="cap"></span></span></div>
 <div id="rvinfo"></div>
 <div class="rvctl"><button id="rv0">&#9198;</button><button id="rv1">&#9664;</button><button id="rv2">&#9654;</button><button id="rv3">&#9197;</button></div>
 <svg id="rvg" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>
@@ -248,12 +303,18 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <button id="rvpgn">&#128203; Copy PGN</button>
 <p class="rvnote">Analysis is done by the built-in engine on your device, so it is approximate.</p>
 </div>
+</div>
 </main>
-<div id="on" hidden><div class="box"><p>Play online</p><div class="mut">Time control: <b id="onT"></b><br>(change it on the menu before creating)</div>
-<button id="oc">Create room</button>
+<div id="on" hidden><div class="box"><p>Play online</p><div class="mut">Time control: <b id="onT"></b><br>(change it on the menu first)</div>
+<button id="oq">🎲 Random opponent</button>
+<button class="sec" id="oc">👥 Create room for a friend</button>
 <input id="oj" maxlength="5" placeholder="ROOM CODE" autocapitalize="characters" autocomplete="off">
 <button class="sec" id="ojb">Join room</button><div id="om" class="mut"></div>
 <button class="sec" id="ox">Close</button></div></div>
+<div id="cd" hidden><div class="box"><p>Challenge <span id="cdName"></span></p>
+<div class="mut">Time control</div><div class="chips" id="cdTc"></div>
+<div class="mut">I play as</div><div class="chips" id="cdCol"></div>
+<button id="cdGo">⚔ Send challenge</button><button class="sec" id="cdX">Cancel</button></div></div>
 <div id="dg" hidden><div class="box"><p id="dt"></p><div id="db"></div></div></div>
 <div id="rg" hidden><div class="box rb"><h2>Rules of Chess</h2>
 <h4>Goal</h4><ul><li>Checkmate the enemy king: it is attacked and has no escape.</li></ul>
@@ -264,7 +325,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <h4>Clock</h4><ul><li>Clocks start after both sides have moved. Formats like 3+2 mean 3 minutes plus 2 seconds added after every move.</li></ul>
 <button id="rc">Close</button></div></div>
 <div id="pm" hidden><div class="box"><p>Promote to</p><div id="pr" class="pr"></div></div></div>
-<div id="ov" hidden><div class="box"><p id="res"></p><button id="nx"></button><button class="sec" id="rvq" hidden>📊 Review game</button><button class="sec" id="mn">Menu</button></div></div>
+<div id="ov" hidden><div class="box"><p id="res"></p><button id="nx"></button><button class="sec" id="adf" hidden></button><button class="sec" id="rvq" hidden>📊 Review game</button><button class="sec" id="mn">Menu</button></div></div>
 <script src="firebase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script>
@@ -296,7 +357,7 @@ chips('pds',PD,()=>pd,v=>{pd=v;PX=PXK[v];try{localStorage.setItem('ca_pd2',v)}ca
 applyBT();chips('bts',BT,()=>bt,v=>{bt=v;applyBT();try{localStorage.setItem('ca_bt',v)}catch(e){}pvRender()});pvRender();
 chips('tcs',TC,()=>tc,v=>tc=v);chips('lvs',LV,()=>lv,v=>lv=v);
 document.querySelectorAll('.big[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
-function show(game){$('home').hidden=game;$('game').hidden=!game;$('rv').hidden=true}
+function show(game){$('home').hidden=game;$('game').hidden=!game;$('rv').hidden=true;$('fr').hidden=true}
 function start(m){intro=true;hints=6;$('hc').textContent=6;mode=m;over=false;busy=false;sel=null;tg=[];last=null;$('ov').hidden=true;show(true);
 if(m=='puzzle'){loadPz(0);return}
 g=new Chess();flip=false;clk=[TC[tc][1],TC[tc][1]];inc=TC[tc][2];lt=Date.now();render()}
@@ -307,11 +368,11 @@ function ev(x){let s=0,kw,kb,mw=0,mb=0;const b=x.board();for(let r=0;r<8;r++)for
 if(kw&&kb&&Math.abs(s)>=300){const sg=s>0?1:-1,lk=sg>0?kb:kw;if((sg>0?mb:mw)<=500){const cd=Math.abs(lk[0]-3.5)+Math.abs(lk[1]-3.5),kd=Math.abs(kw[0]-kb[0])+Math.abs(kw[1]-kb[1]);s+=sg*(cd*14+(14-kd)*5)}}return s}
 const ord=(x,y)=>((V[y.captured]||0)+(y.promotion?800:0))-((V[x.captured]||0)+(x.promotion?800:0));
 const mv=(x,m)=>x.move({from:m.from,to:m.to,promotion:m.promotion||'q'});
-function qs(x,a,b){if((++nn&255)==0&&Date.now()>dl)ab=true;if(ab)return 0;const sp=ev(x),w=x.turn()=='w';
+function qs(x,a,b){if((++nn&255)==0&&(Date.now()>dl||nn>NL))ab=true;if(ab)return 0;const sp=ev(x),w=x.turn()=='w';
 if(w){if(sp>=b)return sp;if(sp>a)a=sp}else{if(sp<=a)return sp;if(sp<b)b=sp}
 let v=sp;for(const m of x.moves({verbose:true}).filter(m=>m.captured).sort(ord)){mv(x,m);const s=qs(x,a,b);x.undo();
 if(w){if(s>v)v=s;if(v>a)a=v}else{if(s<v)v=s;if(v<b)b=v}if(b<=a)break}return v}
-function search(x,d,a,b){if((++nn&255)==0&&Date.now()>dl)ab=true;if(ab)return 0;const ms=x.moves({verbose:true});if(!ms.length)return x.in_check()?(x.turn()=='w'?-1e5-d:1e5+d):0;if(d<=0)return qs(x,a,b);
+function search(x,d,a,b){if((++nn&255)==0&&(Date.now()>dl||nn>NL))ab=true;if(ab)return 0;const ms=x.moves({verbose:true});if(!ms.length)return x.in_check()?(x.turn()=='w'?-1e5-d:1e5+d):0;if(d<=0)return qs(x,a,b);
 ms.sort(ord);const w=x.turn()=='w';let v=w?-1e9:1e9;
 for(const m of ms){mv(x,m);const s=search(x,d-1,a,b);x.undo();
 if(w){if(s>v)v=s;if(v>a)a=v}else{if(s<v)v=s;if(v<b)b=v}if(b<=a)break}return v}
@@ -327,11 +388,11 @@ const m=mv(g,{from:f,to:t,promotion:pr});if(!m)return null;last=[f,t];anim=[f,t,
 if(inc&&TC[tc][1]&&g.history().length>2)clk[m.color=='w'?0:1]+=inc;return m}
 function after(){render();if(g.game_over()){if(g.in_checkmate())finish('♚ Checkmate! '+(g.turn()=='w'?'Black':'White')+' wins');else finish('🤝 Draw by '+(g.in_stalemate()?'stalemate':g.insufficient_material()?'insufficient material':g.in_threefold_repetition()?'threefold repetition':'the 50-move rule'))}
 else if(mode=='ai'&&g.turn()=='b')aiMove()}
-function finish(t){snd(600,.3);over=true;saveLast(t);$('res').textContent=t;$('nx').textContent=mode=='online'?'Back to menu':mode=='puzzle'?'Next puzzle →':'New game';$('ov').hidden=false}
-$('nx').onclick=()=>mode=='online'?leaveOnline():mode=='puzzle'?loadPz(pz+1):start(mode);
+function finish(t){snd(600,.3);over=true;saveLast(t);$('res').textContent=t;$('nx').textContent=mode=='online'?'🔁 Rematch':mode=='puzzle'?'Next puzzle →':'New game';$('nx').disabled=false;$('ov').hidden=false;if(mode=='online')adfCheck();else $('adf').hidden=true}
+$('nx').onclick=()=>mode=='online'?olRematch():mode=='puzzle'?loadPz(pz+1):start(mode);
 $('mn').onclick=$('bk').onclick=()=>leaveOnline();
 $('fl').onclick=()=>{flip=!flip;render()};
-let hints=6,anim=null,intro=false,AC,mute=false,nn=0,ab=false,dl=1e15;
+let hints=6,anim=null,intro=false,AC,mute=false,nn=0,ab=false,dl=1e15,NL=1/0;
 function canMate(c){let m=0;for(const r of g.board())for(const p of r){if(p&&p.color==c){if('prq'.includes(p.type))return true;if(p.type=='b'||p.type=='n')m++}}return m>=2}
 function dlg(t,o){$('dt').textContent=t;const d=$('db');d.innerHTML='';o.forEach(([l,f,s])=>{const b=document.createElement('button');b.textContent=l;if(s)b.className='sec';b.onclick=()=>{$('dg').hidden=true;f&&f()};d.appendChild(b)});$('dg').hidden=false}
 function offerDraw(){if(mode=='online'){olOffer();return}if(mode=='ai'){const ok=g.history().length>=20&&ev(g)>=-80;dlg(ok?'Computer accepts the draw.':'Computer declines the draw.',[['OK',ok?()=>finish('🤝 Draw by agreement'):null]])}
@@ -344,7 +405,7 @@ function acctRender(u){const g=gUser(u);$('acct').hidden=false;$('acName').textC
 $('acIn').hidden=!!g;$('acOut').hidden=!g;const im=$('acImg');if(g&&g.photo){im.src=g.photo;im.hidden=false;$('acAv').hidden=true}else{im.hidden=true;im.removeAttribute('src');$('acAv').hidden=false}}
 async function gIn(){if(!await fbInit()){dlg('Online is not set up yet. Add your Firebase config first (see README).',[['OK']]);return}
 const P=new AU.GoogleAuthProvider();P.setCustomParameters({prompt:'select_account'});
-try{const cu=AUTH.currentUser;if(cu&&cu.isAnonymous){try{await AU.linkWithPopup(cu,P)}catch(e){if(e.code=='auth/credential-already-in-use'){await AU.signInWithCredential(AUTH,AU.GoogleAuthProvider.credentialFromError(e))}else throw e}}else await AU.signInWithPopup(AUTH,P);acctRender(AUTH.currentUser)}
+try{const cu=AUTH.currentUser;if(cu&&cu.isAnonymous){try{await AU.linkWithPopup(cu,P)}catch(e){if(e.code=='auth/credential-already-in-use'){await AU.signInWithCredential(AUTH,AU.GoogleAuthProvider.credentialFromError(e))}else throw e}}else await AU.signInWithPopup(AUTH,P);acctRender(AUTH.currentUser);frInit()}
 catch(e){const c=e.code||'';if(c=='auth/popup-blocked'||c=='auth/operation-not-supported-in-this-environment'){try{await AU.signInWithRedirect(AUTH,P)}catch(x){dlg('Sign-in failed: '+(x.code||x.message),[['OK']])}}
 else if(c!='auth/popup-closed-by-user'&&c!='auth/cancelled-popup-request')dlg(c=='auth/unauthorized-domain'?'This website is not allowed yet. Add it in Firebase: Authentication > Settings > Authorized domains.':'Sign-in failed: '+(c||e.message),[['OK']])}}
 async function gOut(){if(!AUTH)return;dlg('Sign out of Google?',[['Sign out',async()=>{try{await AU.signOut(AUTH)}catch(e){}}],['Cancel',null,1]])}
@@ -356,7 +417,7 @@ const [a,au,d]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase
 const app=a.initializeApp(C),auth=au.getAuth(app);AU=au;AUTH=auth;try{await au.getRedirectResult(auth)}catch(e){}
 const u0=await new Promise(res=>{const un=au.onAuthStateChanged(auth,x=>{un();res(x)})});
 UID=(u0||(await au.signInAnonymously(auth)).user).uid;DB=d.getDatabase(app);FB=d;acctRender(auth.currentUser);
-au.onAuthStateChanged(auth,x=>{if(x){UID=x.uid;acctRender(x)}else au.signInAnonymously(auth).catch(()=>{})});
+au.onAuthStateChanged(auth,x=>{if(x){UID=x.uid;acctRender(x);if(gUser(x))frInit();else frStop()}else{frStop();au.signInAnonymously(auth).catch(()=>{})}});
 d.onValue(d.ref(DB,'.info/serverTimeOffset'),x=>{OFFS=x.val()||0});return true}
 catch(e){say('Could not connect: '+(e.code||e.message));return false}}
 function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.random()*A.length|0];return c}
@@ -366,35 +427,37 @@ try{await FB.set(FB.ref(DB,'rooms/'+code),{white:UID,whiteName:myName(),secs:TC[
 catch(e){if(k==3)say('Could not create room: '+(e.code||e.message))}}}
 async function olJoin(code){code=(code||'').trim().toUpperCase();if(!/^[A-Z2-9]{5}$/.test(code)){say('Enter the 5-character room code.');return}
 say('Connecting…');if(!await fbInit())return;
-try{const r=(await FB.get(FB.ref(DB,'rooms/'+code))).val();if(!r){say('Room not found.');return}
-if(r.white===UID){olAttach(code,'w');return}if(r.black===UID){olAttach(code,'b');return}
-if(r.black){say('This room is already full.');return}
-try{await FB.set(FB.ref(DB,'rooms/'+code+'/black'),UID)}catch(e){say('This room is already full.');return}
-FB.set(FB.ref(DB,'rooms/'+code+'/blackName'),myName()).catch(()=>{});
-olAttach(code,'b')}catch(e){say('Could not join: '+(e.code||e.message))}}
-function olAttach(code,color){if(OL.unsub)OL.unsub();
-OL={color,code,moves:[],times:[],secs:0,inc:0,live:false,unsub:null,to:0,ill:0,offer:0};$('on').hidden=true;
+const st=await olTryJoin(code);if(st=='w'||st=='b'){olAttach(code,st);return}
+say(st=='missing'?'Room not found.':st=='full'?'This room is already full.':'Could not join. Please try again.')}
+function olAttach(code,color,opt){if(OL.unsub)OL.unsub();qLeave();chEnd(true);opt=opt||{};
+OL={color,code,moves:[],times:[],secs:0,inc:0,live:false,unsub:null,to:0,ill:0,offer:0,wn:'White',bn:'Black',q:opt.q||null,rm:!!opt.rm,hb:null,mk:0,jn:0,ch:opt.ch||null,chU:null,wt:0,r:null};
+if(OL.ch)OL.chU=FB.onValue(FB.ref(DB,'challenges/'+OL.ch.to+'/'+UID),sn=>{const v=sn.val();if(mode!='online'||OL.live||!OL.ch)return;if(!v||v.status=='declined'){const nm=OL.ch.name;chEnd(true);leaveOnline();dlg(v?nm+' declined your challenge.':'The challenge was cancelled.',[['OK']])}},()=>{});
+if(OL.q)OL.hb=setInterval(()=>{if(OL.q&&FB)FB.set(FB.ref(DB,'queue/'+OL.q+'/'+UID+'/t'),FB.serverTimestamp()).catch(()=>{})},45000);$('on').hidden=true;
 mode='online';over=false;busy=false;sel=null;tg=[];last=null;anim=null;intro=true;g=new Chess();flip=color=='b';clk=[0,0];
 $('ov').hidden=true;$('dg').hidden=true;show(true);render();
 OL.unsub=FB.onValue(FB.ref(DB,'rooms/'+code),olSnap,e=>{dlg('Connection error: '+(e.code||e.message),[['OK',leaveOnline]])})}
-function leaveOnline(){if(OL.unsub){OL.unsub();OL.unsub=null}if(mode=='online')mode='';$('dg').hidden=true;$('pm').hidden=true;over=true;$('ov').hidden=true;show(false)}
+function leaveOnline(){qLeave();chEnd(true);if(OL.unsub){OL.unsub();OL.unsub=null}if(mode=='online')mode='';$('dg').hidden=true;$('pm').hidden=true;over=true;$('ov').hidden=true;show(false)}
 function olShare(){const t='Join my chess game! Room code: '+OL.code+'  '+location.origin+location.pathname+'?room='+OL.code;
 try{if(navigator.share)navigator.share({text:t});else navigator.clipboard.writeText(t)}catch(e){}}
-function waitDlg(){dlg('Room code\n'+OL.code+'\nShare it with your friend and wait for them to join.',[['Share code',()=>{olShare();waitDlg()}],['Cancel',leaveOnline,1]])}
+function waitDlg(){if(OL.q){dlg('Looking for an opponent…\n'+TC.find(t=>t[1]+'_'+t[2]==OL.q)?.[0]+'\nThis can take a minute.',[['Cancel',leaveOnline,1]]);return}
+if(OL.ch){dlg('Challenge sent to '+OL.ch.name+'\n'+(TC.find(t=>t[1]==OL.ch.secs&&t[2]==OL.ch.inc)||['Custom'])[0]+' · you play '+(OL.color=='w'?'White':'Black')+'\nWaiting for them to accept…',[['Cancel',leaveOnline,1]]);return}
+if(OL.rm){dlg('Starting rematch…\nWaiting for your opponent to join.',[['Cancel',leaveOnline,1]]);return}
+dlg('Room code\n'+OL.code+'\nShare it with your friend and wait for them to join.',[['Share code',()=>{olShare();waitDlg()}],['Cancel',leaveOnline,1]])}
 function olSnap(snap){if(mode!='online')return;const r=snap.val();
 if(!r){dlg('This room no longer exists.',[['OK',leaveOnline]]);return}
-OL.secs=r.secs||0;OL.inc=r.inc||0;OL.wn=r.whiteName||'White';OL.bn=r.blackName||(r.black?'Black':'Waiting…');const was=OL.live;OL.live=!!r.black;
+OL.secs=r.secs||0;OL.inc=r.inc||0;OL.r=r;OL.wn=r.whiteName||(r.white?'White':'Waiting…');OL.bn=r.blackName||(r.black?'Black':'Waiting…');const was=OL.live;OL.live=!!(r.white&&r.black);
 const mv=r.moves||{},tm=r.times||{},arr=[],ts=[];
 for(let i=0;mv[i]!==undefined;i++){arr.push(mv[i]);ts.push(tm[i]||Date.now()+OFFS)}
 OL.moves=arr;OL.times=ts;let applied=false;
 for(let n=g.history().length;n<arr.length;n++){const u=arr[n],m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
 if(!m){if(!OL.ill){OL.ill=1;olResult('illegal:'+(n%2?'b':'w'))}break}
 last=[m.from,m.to];anim=[m.from,m.to,!!m.captured,cr(m)];applied=true;snd(m.captured?200:430,m.captured?.14:.07)}
-if(!OL.live){if(OL.color=='w'&&$('dg').hidden)waitDlg()}else if(!was&&OL.color=='w')$('dg').hidden=true;
+if(!OL.live){if($('dg').hidden){waitDlg();OL.wt=1}}else if(!was){qLeave();chEnd(true);if(OL.wt){$('dg').hidden=true;OL.wt=0}}
 if(applied&&!over)after();else render();
 if(r.result&&!over)olFinish(r.result);
 if(!r.drawOffer)OL.offer=0;else if(r.drawOffer!=OL.color&&!over&&!OL.offer){OL.offer=1;
-dlg('Your opponent offers a draw. Accept?',[['Accept',()=>olResult('agreed:'+OL.color)],['Decline',()=>FB.set(FB.ref(DB,'rooms/'+OL.code+'/drawOffer'),null),1]])}}
+dlg('Your opponent offers a draw. Accept?',[['Accept',()=>olResult('agreed:'+OL.color)],['Decline',()=>FB.set(FB.ref(DB,'rooms/'+OL.code+'/drawOffer'),null),1]])}
+rmCheck(r)}
 async function olSend(m){const n=g.history().length-1;
 try{await FB.update(FB.ref(DB,'rooms/'+OL.code),{['moves/'+n]:m.from+m.to+(m.promotion||''),['times/'+n]:FB.serverTimestamp()})}
 catch(e){g.undo();last=null;render();dlg('Your move was not sent ('+(e.code||'error')+'). Please try again.',[['OK',null]])}}
@@ -410,6 +473,108 @@ if(k=='timeout'){if(OL.secs&&olCalc()[c=='w'?0:1]>2)return;finish(canMate(c=='w'
 else if(k=='illegal'){if(OL.moves.length<=g.history().length)return;finish(W+' sent an illegal move. '+O+' wins')}
 else if(k=='resign')finish(W+' resigned. '+O+' wins');
 else if(k=='agreed')finish('🤝 Draw by agreement')}
+async function olTryJoin(code){try{const r=(await FB.get(FB.ref(DB,'rooms/'+code))).val();if(!r)return 'missing';if(r.white===UID)return 'w';if(r.black===UID)return 'b';if(r.white&&r.black)return 'full';
+const slot=r.white?'black':'white';try{await FB.set(FB.ref(DB,'rooms/'+code+'/'+slot),UID)}catch(e){return 'full'}
+FB.set(FB.ref(DB,'rooms/'+code+'/'+slot+'Name'),myName()).catch(()=>{});return slot[0]}catch(e){return 'error'}}
+// ----- random opponent: a small waiting list per time control
+const tcKey=()=>TC[tc][1]+'_'+TC[tc][2];
+async function olQuick(){say('Looking for an opponent…');if(!await fbInit())return;const key=tcKey();
+try{const q=(await FB.get(FB.ref(DB,'queue/'+key))).val()||{},now=Date.now()+OFFS;
+const list=Object.entries(q).filter(([u,e])=>u!==UID&&e&&e.code&&now-(e.t||0)<120000).sort((a,b)=>(a[1].t||0)-(b[1].t||0));
+for(const [u,e] of list){const st=await olTryJoin(e.code);if(st=='b'){olAttach(e.code,'b');return}}
+for(let k=0;k<4;k++){const code=genCode();try{await FB.set(FB.ref(DB,'rooms/'+code),{white:UID,whiteName:myName(),secs:TC[tc][1],inc:TC[tc][2],created:FB.serverTimestamp()});
+const qr=FB.ref(DB,'queue/'+key+'/'+UID);await FB.set(qr,{code,name:myName(),t:FB.serverTimestamp()});try{FB.onDisconnect(qr).remove()}catch(e){}
+olAttach(code,'w',{q:key});return}catch(e){if(k==3)say('Could not start: '+(e.code||e.message))}}}
+catch(e){say('Could not search: '+(e.code||e.message))}}
+function qLeave(){if(typeof OL=='undefined'||!OL.q)return;if(OL.hb){clearInterval(OL.hb);OL.hb=null}if(FB){const qr=FB.ref(DB,'queue/'+OL.q+'/'+UID);FB.set(qr,null).catch(()=>{});try{FB.onDisconnect(qr).cancel()}catch(e){}}OL.q=null}
+// ----- rematch: both players ask, old Black creates the new room as White, old White joins as Black
+function olRematch(){if(mode!='online'||!OL.code||!FB)return leaveOnline();$('nx').disabled=true;$('nx').textContent='Waiting for opponent…';
+FB.set(FB.ref(DB,'rooms/'+OL.code+'/rematch/'+OL.color),true).catch(e=>{$('nx').disabled=false;$('nx').textContent='🔁 Rematch';dlg('Rematch failed: '+(e.code||e.message),[['OK']])})}
+function rmCheck(r){if(!over||$('ov').hidden)return;const rm=r.rematch||{},me=OL.color,op=me=='w'?'b':'w',nx=$('nx');
+if(rm[me]&&rm[op]){nx.disabled=true;nx.textContent='Starting rematch…';
+if(me=='b'&&!r.next&&!OL.mk){OL.mk=1;mkRematch()}else if(me=='w'&&r.next&&!OL.jn){OL.jn=1;joinRematch(r.next)}}
+else if(rm[me]){nx.disabled=true;nx.textContent='Waiting for opponent…'}
+else if(rm[op]){nx.disabled=false;nx.textContent='✔ Accept rematch'}
+else{nx.disabled=false;nx.textContent='🔁 Rematch'}}
+async function mkRematch(){const old=OL.code,secs=OL.secs,inc=OL.inc;for(let k=0;k<4;k++){const c=genCode();try{
+await FB.set(FB.ref(DB,'rooms/'+c),{white:UID,whiteName:myName(),secs,inc,created:FB.serverTimestamp()});await FB.set(FB.ref(DB,'rooms/'+old+'/next'),c);olAttach(c,'w',{rm:1});return}catch(e){}}
+dlg('Could not start the rematch.',[['OK',leaveOnline]])}
+async function joinRematch(c){for(let k=0;k<5;k++){const st=await olTryJoin(c);if(st=='w'||st=='b'){olAttach(c,st);return}if(st!='missing')break;await new Promise(r=>setTimeout(r,500))}
+dlg('Could not join the rematch.',[['OK',leaveOnline]])}
+// ----- friends & challenges (Google accounts only)
+let FR={on:false,code:'',req:{},ch:{},list:{},prof:{},un:[],seenT:null,shown:{}};
+const FCA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',genF=()=>{let c='';for(let i=0;i<6;i++)c+=FCA[Math.random()*FCA.length|0];return c};
+const escH=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tcName=(a,b)=>(TC.find(t=>t[1]==a&&t[2]==b)||['Custom'])[0],nowS=()=>Date.now()+OFFS;
+async function frInit(){if(FR.on||!FB||!gUser())return;FR.on=true;const me=gUser();
+try{const r=FB.ref(DB,'users/'+UID);const u=(await FB.get(r)).val()||{};let code=u.code;
+if(!code){for(let k=0;k<8&&!code;k++){const c=genF();try{await FB.set(FB.ref(DB,'codes/'+c),UID);code=c}catch(e){}}}
+if(!code)throw new Error('no code');await FB.update(r,{name:me.name.slice(0,40),photo:(me.photo||'').slice(0,500),code,seen:FB.serverTimestamp()});FR.code=code}
+catch(e){FR.on=false;return}
+FR.seenT=setInterval(()=>{if(FR.on&&document.visibilityState=='visible')FB.update(FB.ref(DB,'users/'+UID),{seen:FB.serverTimestamp()}).catch(()=>{})},60000);
+const L=(p,fn)=>FR.un.push(FB.onValue(FB.ref(DB,p),sn=>fn(sn.val()||{}),()=>{}));
+L('requests/'+UID,v=>{FR.req=v;frBadge();frRender()});
+L('challenges/'+UID,v=>{FR.ch=v;frBadge();frRender();frPopup()});
+L('friends/'+UID,v=>{FR.list=v;frProfiles()});
+frRender();if(FR.pend){const c=FR.pend;FR.pend=null;frOpen();$('frCode').value=c}}
+function frStop(){FR.un.forEach(u=>{try{u()}catch(e){}});if(FR.seenT)clearInterval(FR.seenT);const pend=FR.pend;FR={on:false,code:'',req:{},ch:{},list:{},prof:{},un:[],seenT:null,shown:{},pend};frBadge();frRender()}
+const freshCh=()=>Object.entries(FR.ch).filter(([f,c])=>c&&!c.status&&c.room&&nowS()-(c.t||0)<10*60000);
+function frBadge(){const n=freshCh().length+Object.keys(FR.req).length,b=$('frBadge');b.textContent=n;b.hidden=!n}
+async function frProfiles(){const ids=Object.keys(FR.list);await Promise.all(ids.map(async id=>{try{FR.prof[id]=(await FB.get(FB.ref(DB,'users/'+id))).val()||{}}catch(e){}}));frRender()}
+function avH(name,photo){return photo?`<img class="fav" src="${escH(photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="fav">${escH((name||'?').trim().charAt(0).toUpperCase()||'?')}</span>`}
+function frRender(){if(!$('fr'))return;const g=!!gUser()&&FR.on;$('frNeed').hidden=!!gUser();$('frMain').hidden=!g;if(!g)return;
+$('myCode').textContent=FR.code||'······';
+const ch=freshCh();$('frChW').hidden=!ch.length;$('frCh').innerHTML=ch.map(([f,c])=>`<div class="fitem">${avH(c.name,c.photo)}<div class="finfo"><b>${escH(c.name)}</b><small>${escH(tcName(c.secs,c.inc))} · you play ${c.as=='w'?'Black':'White'}</small></div><button class="fbtn" data-cha="${escH(f)}">Accept</button><button class="fbtn sec" data-chd="${escH(f)}">✕</button></div>`).join('');
+const rq=Object.entries(FR.req);$('frReqW').hidden=!rq.length;$('frReq').innerHTML=rq.map(([f,q])=>`<div class="fitem">${avH(q.name,q.photo)}<div class="finfo"><b>${escH(q.name)}</b><small>wants to be friends</small></div><button class="fbtn" data-rqa="${escH(f)}">Accept</button><button class="fbtn sec" data-rqd="${escH(f)}">✕</button></div>`).join('');
+const ids=Object.keys(FR.list).sort((a,b)=>((FR.prof[b]||{}).seen||0)-((FR.prof[a]||{}).seen||0));
+$('frList').innerHTML=ids.length?ids.map(id=>{const p=FR.prof[id]||{},on=nowS()-(p.seen||0)<150000;return `<div class="fitem">${avH(p.name,p.photo)}<div class="finfo"><b>${escH(p.name||'Player')}</b><small class="${on?'on1':'off1'}">${on?'Online':'Offline'}</small></div><button class="fbtn" data-chl="${escH(id)}">⚔ Challenge</button><button class="fx" data-rm="${escH(id)}" aria-label="Remove friend">✕</button></div>`}).join(''):'<p class="mut">No friends yet. Share your code, or add someone from a finished online game.</p>'}
+function frOpen(){const C=window.FIREBASE_CONFIG;if(!C||!C.apiKey||/PASTE/.test(C.apiKey)){dlg('Online is not set up yet.',[['OK']]);return}
+$('home').hidden=true;$('game').hidden=true;$('rv').hidden=true;$('fr').hidden=false;$('frMsg').textContent='';frRender();if(FR.on)frProfiles();window.scrollTo(0,0);if(!FB)fbInit()}
+async function frAddCode(){const code=($('frCode').value||'').trim().toUpperCase(),m=$('frMsg');if(!/^[A-Z2-9]{6}$/.test(code)){m.textContent='Enter the 6-character friend code.';return}
+if(code==FR.code){m.textContent='That is your own code.';return}m.textContent='Looking up…';
+try{const id=(await FB.get(FB.ref(DB,'codes/'+code))).val();if(!id){m.textContent='No player has this code.';return}
+if(FR.list[id]){m.textContent='You are already friends.';return}if(FR.req[id]){await frAcceptReq(id);m.textContent='You are now friends!';return}
+await frSendReq(id);m.textContent='Friend request sent.';$('frCode').value=''}catch(e){m.textContent='Could not add: '+(e.code||e.message)}}
+function frSendReq(id){const me=gUser();return FB.set(FB.ref(DB,'requests/'+id+'/'+UID),{name:me.name.slice(0,40),photo:(me.photo||'').slice(0,500),t:FB.serverTimestamp()})}
+function frAcceptReq(id){return FB.update(FB.ref(DB),{['friends/'+UID+'/'+id]:true,['friends/'+id+'/'+UID]:true,['requests/'+UID+'/'+id]:null})}
+function frRemove(id){const p=FR.prof[id]||{};dlg('Remove '+(p.name||'this player')+' from your friends?',[['Remove',()=>FB.update(FB.ref(DB),{['friends/'+UID+'/'+id]:null,['friends/'+id+'/'+UID]:null}).catch(()=>{})],['Cancel',null,1]])}
+function frShare(){const t='Add me on Chess Arena! My friend code: '+FR.code+'  '+location.origin+location.pathname+'?friend='+FR.code;try{if(navigator.share)navigator.share({text:t});else{navigator.clipboard.writeText(t);dlg('Copied! Paste it to your friend.',[['OK']])}}catch(e){}}
+// challenge dialog
+let CD={to:null,name:'',tc:1,col:'r'};
+function cdOpen(id){const p=FR.prof[id]||{};CD={to:id,name:p.name||'Player',tc:tc,col:'r'};$('cdName').textContent=CD.name;
+chips('cdTc',TC.filter(t=>t[1]>0),()=>CD.tc-0,v=>CD.tc=v);chips('cdCol',[['White'],['Random'],['Black']],()=>({w:0,r:1,b:2})[CD.col],v=>CD.col='wrb'[v]);$('cd').hidden=false}
+async function sendCh(){const to=CD.to,nm=CD.name,T=TC.filter(t=>t[1]>0)[CD.tc]||TC[1],as=CD.col=='r'?(Math.random()<.5?'w':'b'):CD.col,secs=T[1],inc=T[2];$('cd').hidden=true;
+for(let k=0;k<4;k++){const code=genCode(),room={secs,inc,created:FB.serverTimestamp()};room[as=='w'?'white':'black']=UID;room[as=='w'?'whiteName':'blackName']=myName();
+try{await FB.set(FB.ref(DB,'rooms/'+code),room)}catch(e){continue}
+try{await FB.set(FB.ref(DB,'challenges/'+to+'/'+UID),{room:code,name:myName(),photo:((gUser()||{}).photo||'').slice(0,500),secs,inc,as,t:FB.serverTimestamp()})}
+catch(e){dlg('Could not send the challenge ('+(e.code||e.message)+'). You both need to be friends.',[['OK']]);return}
+olAttach(code,as,{ch:{to,name:nm,secs,inc}});return}
+dlg('Could not create the game. Please try again.',[['OK']])}
+function chEnd(del){if(typeof OL=='undefined')return;if(OL.chU){try{OL.chU()}catch(e){}OL.chU=null}if(del&&OL.ch&&FB)FB.set(FB.ref(DB,'challenges/'+OL.ch.to+'/'+UID),null).catch(()=>{});OL.ch=null}
+async function chAccept(f){const c=FR.ch[f];if(!c)return;if(mode=='online'&&!over&&OL.live){dlg('Finish your current game first.',[['OK']]);return}
+try{await FB.set(FB.ref(DB,'challenges/'+UID+'/'+f+'/status'),'accepted')}catch(e){}
+const st=await olTryJoin(c.room);
+if(st=='w'||st=='b'){$('dg').hidden=true;olAttach(c.room,st);return}
+FB.set(FB.ref(DB,'challenges/'+UID+'/'+f),null).catch(()=>{});dlg('This challenge is no longer available.',[['OK']])}
+function chDecline(f){FB.set(FB.ref(DB,'challenges/'+UID+'/'+f+'/status'),'declined').catch(()=>{})}
+function frPopup(){for(const [f,c] of freshCh()){const key=f+':'+c.t;if(FR.shown[key])continue;FR.shown[key]=1;
+if(mode=='online'&&!over&&OL.live)continue;if(!$('dg').hidden||!$('cd').hidden)continue;snd(660,.25);
+dlg('⚔ '+c.name+' challenges you!\n'+tcName(c.secs,c.inc)+' · you play '+(c.as=='w'?'Black':'White'),[['Accept',()=>chAccept(f)],['Decline',()=>chDecline(f),1]]);break}}
+async function adfCheck(){const b=$('adf');b.hidden=true;if(mode!='online'||!gUser()||!FR.on||!OL.r)return;const opp=OL.color=='w'?OL.r.black:OL.r.white;if(!opp||opp==UID||FR.list[opp])return;
+try{const u=(await FB.get(FB.ref(DB,'users/'+opp))).val();if(!u||!u.code)return;b.textContent='➕ Add '+(u.name||'opponent')+' as friend';b.disabled=false;b.hidden=false;
+b.onclick=async()=>{b.disabled=true;try{if(FR.req[opp])await frAcceptReq(opp);else await frSendReq(opp);b.textContent='✓ Friend request sent'}catch(e){b.textContent='Could not send request';b.disabled=false}}}catch(e){}}
+$('frb').onclick=frOpen;$('frbk').onclick=()=>show(false);$('frIn').onclick=gIn;$('frAdd').onclick=frAddCode;$('frShare').onclick=frShare;$('cdGo').onclick=sendCh;$('cdX').onclick=()=>{$('cd').hidden=true};
+$('fr').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.cha)chAccept(d.cha);else if(d.chd)chDecline(d.chd);else if(d.rqa)frAcceptReq(d.rqa).catch(()=>{});else if(d.rqd)FB.set(FB.ref(DB,'requests/'+UID+'/'+d.rqd),null).catch(()=>{});
+else if(d.chl)cdOpen(d.chl);else if(d.rm)frRemove(d.rm)};
+setInterval(()=>{if(FR.on&&!$('fr').hidden)frProfiles()},60000);
+{const fc=new URLSearchParams(location.search).get('friend');if(fc&&/^[A-Za-z2-9]{6}$/.test(fc)){FR.pend=fc.toUpperCase();setTimeout(()=>{if(FR.pend){const c=FR.pend;frOpen();$('frCode').value=c;if(FR.on)FR.pend=null}},5600)}}
+// ----- install as an app (PWA)
+let DP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;$('inst').hidden=false});
+window.addEventListener('appinstalled',()=>{DP=null;$('inst').hidden=true});
+$('inst').onclick=async()=>{if(!DP)return;DP.prompt();try{await DP.userChoice}catch(e){}DP=null;$('inst').hidden=true};
+if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+$('oq').onclick=olQuick;
 $('acIn').onclick=gIn;$('acOut').onclick=gOut;
 {const C=window.FIREBASE_CONFIG;if(C&&C.apiKey&&!/PASTE/.test(C.apiKey))fbInit()}
 $('onb').onclick=()=>{$('onT').textContent=TC[tc][0];say('');$('on').hidden=false};
@@ -435,6 +600,10 @@ if(mode=='puzzle'){const m=mv(g,{from:f,to:q});if(!m)return;last=[f,q];anim=[f,q
 if(f+q==PZ[pz].s){render();finish('✅ Correct! Checkmate')}else{g.undo();last=null;render();$('st').textContent='❌ Wrong, try again'}return}
 if(g.moves({square:f,verbose:true}).some(m=>m.to==q&&m.promotion)){promo(f,q);return}if(put(f,q))after();return}
 const p=g.get(q);if(p&&p.color==g.turn()){sel=q;tg=g.moves({square:q,verbose:true}).map(m=>m.to)}else{sel=null;tg=[]}render()};
+const CV={p:1,n:3,b:3,r:5,q:9},CN={p:8,n:2,b:2,r:2,q:1};
+function capInfo(bd){const n={w:{p:0,n:0,b:0,r:0,q:0},b:{p:0,n:0,b:0,r:0,q:0}};let m=0;for(const row of bd)for(const p of row){if(!p||p.type=='k')continue;n[p.color][p.type]++;m+=(p.color=='w'?1:-1)*CV[p.type]}return{n,m}}
+function capHTML(ci,c){const o=c=='w'?'b':'w';let h='';for(const t of 'pnbrq'){const k=Math.max(0,CN[t]-ci.n[o][t]);if(!k)continue;for(let j=0;j<k;j++)h+=`<i class="${o}"><svg viewBox="0 0 100 100"><use href="#${PX}-${t}"/></svg></i>`;h+='<span class="gp"></span>'}
+const d=c=='w'?ci.m:-ci.m;if(d>0)h+=`<em>+${d}</em>`;return h}
 function render(){const bd=g.board();let h='';
 for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=flip?7-i:i,c=flip?7-j:j,p=bd[r][c],sq='abcdefgh'[c]+(8-r);
 let cl='sq '+((r+c)%2?'d':'l');if(last&&(last[0]==sq||last[1]==sq))cl+=' lm';if(sel==sq)cl+=' sl';
@@ -447,7 +616,8 @@ if(pc&&fr){const a=fr.getBoundingClientRect(),b=to.getBoundingClientRect();to.st
 if(A[3]){const t2=$('bd').querySelector(`[data-s="${A[3][1]}"]`),f2=$('bd').querySelector(`[data-s="${A[3][0]}"]`),p2=t2&&t2.querySelector('i');if(p2&&f2){const a=f2.getBoundingClientRect(),b=t2.getBoundingClientRect();p2.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:230,easing:'cubic-bezier(.25,.8,.3,1)'})}}}else anim=null;
 const top=flip?'w':'b',bot=flip?'b':'w',pzm=mode=='puzzle';
 $('nt').textContent=pzm?'Puzzle '+(pz+1)+'/'+PZ.length:nm(top);$('nb').textContent=pzm?'':nm(bot);
-$('ct').hidden=$('cb').hidden=pzm;$('un').hidden=pzm||mode=='online';$('ht').hidden=mode=='online';$('hd').textContent=pzm?'PUZZLE '+(pz+1):mode=='online'?'ONLINE · '+OL.code:mode=='ai'?'LEVEL '+(lv+1)+' · '+LV[lv][0].toUpperCase():'2 PLAYERS';$('st').className=busy?'think':'';
+if(pzm){$('kt').innerHTML=$('kb').innerHTML=''}else{const ci=capInfo(bd);$('kt').innerHTML=capHTML(ci,top);$('kb').innerHTML=capHTML(ci,bot)}
+$('ct').hidden=$('cb').hidden=pzm;$('un').parentElement.hidden=pzm||mode=='online';$('ht').parentElement.hidden=mode=='online';$('rt').parentElement.hidden=mode=='online';$('hd').textContent=pzm?'PUZZLE '+(pz+1):mode=='online'?'ONLINE · '+OL.code:mode=='ai'?'LEVEL '+(lv+1)+' · '+LV[lv][0].toUpperCase():'2 PLAYERS';$('st').className=busy?'think':'';
 const t=g.turn()=='w'?'White':'Black';
 $('st').textContent=busy?'Computer is thinking…':pzm?t+' to move: mate in one':(mode=='online'?(g.turn()==OL.color?'Your move':'Opponent to move'):t+' to move')+(g.in_check()?' · Check!':'');
 $('mv').textContent=g.history().map((m,i)=>(i%2?'':(Math.floor(i/2)+1)+'. ')+m).join(' ');$('mv').scrollTop=1e5;clocks()}
@@ -458,7 +628,27 @@ $('ct').classList.toggle('act',tn==top&&!over);$('cb').classList.toggle('act',tn
 let LG=null,RV=null;
 try{const j=localStorage.getItem('ca_last');if(j){const o=JSON.parse(j);if(o&&o.moves&&o.moves.length>=2)LG=o}}catch(e){}
 $('rvb').disabled=!LG;
-const BADGE={best:'★',inacc:'?!',mistake:'?',blunder:'??'},LBL={best:'Best move',good:'Good move',inacc:'Inaccuracy',mistake:'Mistake',blunder:'Blunder',forced:'Only move'},BAD=['inacc','mistake','blunder'];
+const BOOK=[['e4',"King's Pawn Opening"],['d4',"Queen's Pawn Opening"],['c4','English Opening'],['Nf3','Réti Opening'],
+['e4 e5',"King's Pawn Game"],['e4 e5 Nf3',"King's Knight Opening"],['e4 e5 Nf3 Nc6',"King's Knight Opening: Normal Variation"],
+['e4 e5 Nf3 Nc6 Bb5','Ruy Lopez'],['e4 e5 Nf3 Nc6 Bb5 a6','Ruy Lopez: Morphy Defense'],['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O','Ruy Lopez: Closed'],['e4 e5 Nf3 Nc6 Bb5 Nf6','Ruy Lopez: Berlin Defense'],
+['e4 e5 Nf3 Nc6 Bc4','Italian Game'],['e4 e5 Nf3 Nc6 Bc4 Bc5','Italian Game: Giuoco Piano'],['e4 e5 Nf3 Nc6 Bc4 Bc5 c3','Italian Game: Giuoco Piano Main Line'],['e4 e5 Nf3 Nc6 Bc4 Bc5 b4','Italian Game: Evans Gambit'],['e4 e5 Nf3 Nc6 Bc4 Nf6','Italian Game: Two Knights Defense'],
+['e4 e5 Nf3 Nc6 d4','Scotch Game'],['e4 e5 Nf3 Nc6 d4 exd4 Nxd4','Scotch Game'],['e4 e5 Nf3 Nc6 Nc3','Three Knights Opening'],['e4 e5 Nf3 Nc6 Nc3 Nf6','Four Knights Game'],
+['e4 e5 Nf3 Nf6',"Petrov's Defense"],['e4 e5 Nf3 d6','Philidor Defense'],['e4 e5 f4',"King's Gambit"],['e4 e5 f4 exf4',"King's Gambit Accepted"],['e4 e5 Nc3','Vienna Game'],['e4 e5 Bc4',"Bishop's Opening"],['e4 e5 d4','Center Game'],['e4 e5 Qh5','Wayward Queen Attack'],
+['e4 c5','Sicilian Defense'],['e4 c5 Nf3','Sicilian Defense'],['e4 c5 Nf3 d6','Sicilian Defense'],['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3','Sicilian Defense: Open'],['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6','Sicilian Defense: Najdorf Variation'],['e4 c5 Nf3 Nc6','Sicilian Defense'],['e4 c5 Nf3 e6','Sicilian Defense: French Variation'],['e4 c5 Nc3','Sicilian Defense: Closed'],['e4 c5 c3','Sicilian Defense: Alapin Variation'],
+['e4 e6','French Defense'],['e4 e6 d4 d5','French Defense: Normal Variation'],['e4 e6 d4 d5 Nc3','French Defense: Paulsen Variation'],['e4 e6 d4 d5 e5','French Defense: Advance Variation'],
+['e4 c6','Caro-Kann Defense'],['e4 c6 d4 d5','Caro-Kann Defense'],['e4 c6 d4 d5 e5','Caro-Kann Defense: Advance Variation'],['e4 d5','Scandinavian Defense'],['e4 d5 exd5 Qxd5','Scandinavian Defense: Main Line'],
+['e4 d6','Pirc Defense'],['e4 g6','Modern Defense'],['e4 Nf6',"Alekhine's Defense"],
+['d4 d5',"Queen's Pawn Game"],['d4 d5 c4',"Queen's Gambit"],['d4 d5 c4 e6',"Queen's Gambit Declined"],['d4 d5 c4 dxc4',"Queen's Gambit Accepted"],['d4 d5 c4 c6','Slav Defense'],['d4 d5 Bf4','London System'],['d4 d5 Nf3',"Queen's Pawn Game"],
+['d4 Nf6','Indian Defense'],['d4 Nf6 c4','Indian Defense'],['d4 Nf6 c4 g6',"King's Indian Defense"],['d4 Nf6 c4 g6 Nc3 Bg7',"King's Indian Defense"],['d4 Nf6 c4 g6 Nc3 d5','Grünfeld Defense'],['d4 Nf6 c4 e6','Indian Defense: East Indian'],['d4 Nf6 c4 e6 Nc3 Bb4','Nimzo-Indian Defense'],['d4 Nf6 c4 e6 Nf3 b6',"Queen's Indian Defense"],['d4 Nf6 c4 c5','Benoni Defense'],['d4 Nf6 Bf4','London System'],['d4 Nf6 Nf3','Indian Defense'],
+['d4 f5','Dutch Defense'],['c4 e5','English Opening: Reversed Sicilian'],['c4 Nf6','English Opening: Anglo-Indian'],['Nf3 d5','Réti Opening'],['Nf3 Nf6','Réti Opening']].map(([s,n])=>[s.split(' '),n]);
+function bookInfo(sans){const isB=[],nm=[];let name='';for(let k=0;k<sans.length;k++){let any=false;for(const [l,n] of BOOK){if(l.length<k+1)continue;let okp=true;for(let j=0;j<=k;j++)if(l[j]!==sans[j]){okp=false;break}if(okp){any=true;if(l.length==k+1)name=n}}isB.push(any);if(!any)break}return{isB,name}}
+const BADGE={brilliant:'!!',great:'!',best:'★',excellent:'👍',good:'✓',book:'📖',inacc:'?!',mistake:'?',miss:'✗',blunder:'??',forced:'✓'},LBL={brilliant:'Brilliant!!',great:'Great move!',best:'Best move',excellent:'Excellent',good:'Good move',book:'Book move',inacc:'Inaccuracy',mistake:'Mistake',miss:'Miss',blunder:'Blunder',forced:'Only move'},BAD=['inacc','mistake','miss','blunder'],
+CATS=[['brilliant','Brilliant'],['great','Great'],['best','Best'],['excellent','Excellent'],['good','Good'],['book','Book'],['inacc','Inaccuracy'],['mistake','Mistake'],['miss','Miss'],['blunder','Blunder']],KEYC=['brilliant','great','miss','mistake','blunder'];
+const mwp=(cp,w)=>w?wcf(cp):100-wcf(cp);
+function isSac(x,m){if(m.piece=='p'||m.piece=='k')return false;const mvv=V[m.piece],gain=m.captured?V[m.captured]:0;let sac=false;mv(x,m);
+const caps=x.moves({verbose:true}).filter(z=>z.to===m.to&&z.captured);if(caps.length){caps.sort((a,b)=>V[a.piece]-V[b.piece]);const c0=caps[0],a=V[c0.piece]||0;
+if(a&&a<mvv-gain-150)sac=true;else if(mvv-gain>=200){mv(x,c0);const re=x.moves({verbose:true}).some(z=>z.to===m.to&&z.captured);x.undo();if(!re)sac=true}}x.undo();return sac}
+function estRating(a){const P=[[0,100],[40,250],[55,500],[65,800],[75,1100],[85,1500],[92,1900],[97,2300],[100,2600]];for(let i=1;i<P.length;i++)if(a<=P[i][0]){const [x0,y0]=P[i-1],[x1,y1]=P[i];return Math.round((y0+(a-x0)/(x1-x0)*(y1-y0))/50)*50}return 2600}
 const wcf=cp=>Math.abs(cp)>9e4?(cp>0?100:0):50+50*(2/(1+Math.exp(-0.00368208*Math.max(-2000,Math.min(2000,cp))))-1);
 function saveLast(res){$('rvq').hidden=true;if(!g||mode=='puzzle')return;let H;try{H=g.history({verbose:true})}catch(e){return}
 if(H.length<2)return;const ob=(typeof OL!=='undefined'&&mode=='online'&&OL.color=='b');
@@ -468,23 +658,44 @@ function rvOpen(){if(!LG)return;$('ov').hidden=true;$('dg').hidden=true;if(RV)RV
 const x=new Chess(),fens=[x.fen()],sans=[],mvs=[];
 for(const m of LG.moves){const r=x.move({from:m.f,to:m.t,promotion:m.p||undefined});if(!r)break;sans.push(r.san);mvs.push({f:m.f,t:m.t,p:m.p||'',c:r.color});fens.push(x.fen())}
 const N=sans.length,endv=x.in_checkmate()?(x.turn()=='w'?-1e5:1e5):x.in_draw()?0:ev(x);
-RV={N,fens,sans,mvs,flip:!!LG.flip,i:N,an:0,stop:false,done:false,best:[],bestSan:[],bestMv:[],pe:[],cls:[],loss:[],acc:{w:[],b:[]},endv,names:LG.names||['White','Black']};
-over=true;$('home').hidden=true;$('game').hidden=true;$('rv').hidden=false;$('rvan').hidden=false;$('rvsum').hidden=true;$('rvpb').style.width='0';$('rvpt').textContent='Analysing…';
+const bk=bookInfo(sans);
+RV={N,fens,sans,mvs,flip:!!LG.flip,i:0,an:0,stop:false,done:false,best:[],bestSan:[],bestMv:[],pe:[],cls:[],loss:[],acc:{w:[],b:[]},endv,names:LG.names||['White','Black'],book:bk.isB,open:bk.name,res:LG.res||''};
+over=true;$('home').hidden=true;$('game').hidden=true;$('rv').hidden=false;$('rvS').hidden=false;$('rvM').hidden=true;$('rvfl').hidden=true;$('rvan').hidden=false;$('rvtab').innerHTML='';$('rvmsg').textContent='Analysing your game…';$('rvop').textContent=RV.open;$('rvpb').style.width='0';$('rvpt').textContent='Analysing…';
 rvAll();setTimeout(anStep,40)}
 function anStep(){if(!RV||RV.stop)return;const R=RV,k=R.an;if(k>=R.N){anDone();return}
-const x=new Chess(R.fens[k]),ms=x.moves({verbose:true}).sort(ord),pl=R.mvs[k],w=pl.c=='w';let sc=null;ab=false;nn=0;dl=Date.now()+260;
-for(let d=1;d<=3;d++){const a=[];for(const m of ms){mv(x,m);a.push(search(x,d-1,-1e9,1e9));x.undo();if(ab)break}if(ab)break;sc=a}
-ab=false;dl=1e15;if(!sc)sc=ms.map(m=>{mv(x,m);const s=ev(x);x.undo();return s});
-let bi=0;for(let j=1;j<sc.length;j++)if(w?sc[j]>sc[bi]:sc[j]<sc[bi])bi=j;
-const pi=ms.findIndex(m=>m.from==pl.f&&m.to==pl.t&&(m.promotion||'')==pl.p),b=sc[bi],p=pi>=0?sc[pi]:b,wb=wcf(b),wq=wcf(p),loss=Math.max(0,w?wb-wq:wq-wb);
-let cl;if(ms.length==1)cl='forced';else if(pi==bi||loss<1)cl='best';else{const c=loss/50;cl=c>=.3?'blunder':c>=.2?'mistake':c>=.1?'inacc':'good'}
-R.pe[k]=b;R.cls[k]=cl;R.loss[k]=loss;R.bestSan[k]=ms[bi].san;R.bestMv[k]=[ms[bi].from,ms[bi].to];R.acc[pl.c].push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669)));
+const x=new Chess(R.fens[k]),ms=x.moves({verbose:true}).sort(ord),pl=R.mvs[k],w=pl.c=='w';let sc=null;ab=false;dl=1e15;nn=0;NL=1/0;
+for(let d=1;d<=2;d++){if(d>1){nn=0;NL=4000}const a=[];for(const m of ms){mv(x,m);a.push(search(x,d-1,-1e9,1e9));x.undo();if(ab)break}if(ab)break;sc=a}
+ab=false;NL=1/0;
+const ordx=sc.map((v,j)=>j).sort((a,c)=>w?sc[c]-sc[a]:sc[a]-sc[c]),bi=ordx[0];
+const pi=ms.findIndex(m=>m.from==pl.f&&m.to==pl.t&&(m.promotion||'')==pl.p),b=sc[bi],p=pi>=0?sc[pi]:b,mb=mwp(b,w),mq=mwp(p,w),loss=Math.max(0,mb-mq);
+let cl;if(R.book[k])cl='book';else if(ms.length==1)cl='forced';
+else if(pi==bi||loss<0.5){const m2=ordx.length>1?mwp(sc[ordx[1]],w):0;
+ if(pi>=0&&mq>=45&&mb<97&&isSac(x,ms[pi]))cl='brilliant';else if(ordx.length>1&&mb-m2>=20&&mb>=30&&mb<=97)cl='great';else cl='best'}
+else if(loss<2)cl='excellent';else if(loss<5)cl='good';else if(loss<10)cl='inacc';
+else{cl=loss<20?'mistake':'blunder';if(k>0&&['mistake','blunder','miss'].includes(R.cls[k-1])&&mq>=40)cl='miss'}
+const ls=cl=='book'?0:loss;R.pe[k]=b;R.cls[k]=cl;R.loss[k]=ls;R.bestSan[k]=ms[bi].san;R.bestMv[k]=[ms[bi].from,ms[bi].to];R.acc[pl.c].push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*ls)-3.1669)));
 R.an=k+1;$('rvpb').style.width=Math.round(R.an/R.N*100)+'%';$('rvpt').textContent='Analysing… '+R.an+'/'+R.N;
 if(R.i==k+1)rvRender();if(R.an%3==0){rvGraph();rvList()}setTimeout(anStep,0)}
-function anDone(){const R=RV;R.done=true;$('rvan').hidden=true;
-const sm=c=>{const n={best:0,inacc:0,mistake:0,blunder:0};R.mvs.forEach((m,i)=>{if(m.c!=c)return;const k=R.cls[i];if(k=='best'||k=='forced')n.best++;else if(n[k]!==undefined)n[k]++});const a=R.acc[c];return{a:a.length?a.reduce((s,v)=>s+v,0)/a.length:0,n}};
-const lab=(n,c)=>n==c?n:n+' ('+c+')',card=(nm,c)=>{const s=sm(c);return`<div><small>${nm}</small><b>${s.a.toFixed(1)}%</b><p><i class="dot c-best"></i>Best / only ${s.n.best}</p><p><i class="dot c-inacc"></i>Inaccuracies ${s.n.inacc}</p><p><i class="dot c-mistake"></i>Mistakes ${s.n.mistake}</p><p><i class="dot c-blunder"></i>Blunders ${s.n.blunder}</p></div>`};
-$('rvsum').innerHTML=card(lab(R.names[0],'White'),'w')+card(lab(R.names[1],'Black'),'b');$('rvsum').hidden=false;rvAll()}
+function anDone(){const R=RV;R.done=true;$('rvan').hidden=true;rvSummary();rvAll()}
+function rvStats(c){const n={};CATS.forEach(([k])=>n[k]=0);const R=RV;R.mvs.forEach((m,i)=>{if(m.c!=c)return;let k=R.cls[i];if(k=='forced')k='best';if(n[k]!==undefined)n[k]++});const a=R.acc[c];return{a:a.length?a.reduce((s,v)=>s+v,0)/a.length:0,n}}
+function rvWinner(t){t=t||'';let m=t.match(/(White|Black) wins/);if(m)return m[1][0].toLowerCase();m=t.match(/(White|Black) (resigned|sent)/);if(m)return m[1]=='White'?'b':'w';
+if(/You resigned/.test(t))return 'b';if(/draw|Draw/.test(t))return 'd';return ''}
+function rvSummary(){const R=RV,S={w:rvStats('w'),b:rvStats('b')},nm=R.names,esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let h='<div class="rt"><div class="rr hd"><span>Players</span><b>'+esc(nm[0])+'</b><i></i><b>'+esc(nm[1])+'</b></div>'+
+'<div class="rr"><span></span><span class="av2"><svg viewBox="0 0 100 100"><use href="#'+PX+'-p" fill="#fff" stroke="#222" stroke-width="3"/></svg></span><i></i><span class="av2" style="background:#3b3631"><svg viewBox="0 0 100 100"><use href="#'+PX+'-p" fill="#555" stroke="#111" stroke-width="3"/></svg></span></div>'+
+'<div class="rr"><span>Accuracy</span><b class="accw">'+S.w.a.toFixed(1)+'</b><i></i><b class="accb">'+S.b.a.toFixed(1)+'</b></div>';
+for(const [k,l] of CATS)h+='<div class="rr c-'+k+'"><span>'+l+'</span><b>'+S.w.n[k]+'</b><i class="ic">'+BADGE[k]+'</i><b>'+S.b.n[k]+'</b></div>';
+h+='<div class="rr"><span>Game rating</span><b class="accw">'+estRating(S.w.a)+'</b><i></i><b class="accb">'+estRating(S.b.a)+'</b></div></div>';
+$('rvtab').innerHTML=h;
+const me=nm[0]=='You'?'w':nm[1]=='You'?'b':'',win=rvWinner(R.res),side=c=>c=='w'?'White':'Black',pl=n=>n==1?'':'s';let msg;
+const worst=c=>{let bi=-1,bl=0;R.mvs.forEach((m,i)=>{if(m.c==c&&R.loss[i]>bl){bl=R.loss[i];bi=i}});return bl>=10?bi:-1},mvName=i=>Math.ceil((i+1)/2)+(i%2?'... ':'. ')+R.sans[i];
+if(me){const s=S[me],good=s.n.brilliant+s.n.great,bad=s.n.blunder+s.n.miss,wi=worst(me);
+ if(win==me)msg='Well played! You won with '+s.a.toFixed(1)+'% accuracy.'+(good?' You found '+good+' great move'+pl(good)+'!':bad?' Watch out for the '+bad+' big slip'+pl(bad)+' along the way.':' Clean game.');
+ else if(win=='d')msg='A hard-fought draw. Your accuracy was '+s.a.toFixed(1)+'%.'+(wi>=0?' Look again at '+mvName(wi)+': it cost you the most.':'');
+ else if(win)msg='Tough game. Your accuracy was '+s.a.toFixed(1)+'%.'+(wi>=0?' The turning point was '+mvName(wi)+'. Tap Start Review to see a better move.':' Your opponent simply played better this time.');
+ else msg='Your accuracy was '+s.a.toFixed(1)+'%.'+(wi>=0?' Your biggest slip was '+mvName(wi)+'.':'')}
+else{msg=(win=='w'||win=='b'?side(win)+' won. ':win=='d'?'The game was drawn. ':'')+'Accuracy: White '+S.w.a.toFixed(1)+'%, Black '+S.b.a.toFixed(1)+'%.';const bw=S.w.n.brilliant+S.w.n.great,bb=S.b.n.brilliant+S.b.n.great;if(bw||bb)msg+=' Great moves: White '+bw+', Black '+bb+'.'}
+$('rvmsg').textContent=msg}
 function rvAll(){rvRender();rvGraph();rvList()}
 function rvRender(){const R=RV;if(!R)return;const x=new Chess(R.fens[R.i]),bd=x.board(),md=R.i>0?R.mvs[R.i-1]:null,cl=md?R.cls[R.i-1]:null;let h='';
 for(let i=0;i<8;i++)for(let j=0;j<8;j++){const r=R.flip?7-i:i,c=R.flip?7-j:j,p=bd[r][c],sq='abcdefgh'[c]+(8-r);let k='sq '+((r+c)%2?'d':'l');if(md&&(md.f==sq||md.t==sq))k+=' lm';
@@ -497,23 +708,28 @@ let t;if(R.i==0)t='<small>Start position</small>';else{const n=Math.ceil(R.i/2),
 t=cl?`<b>${pre}${s}</b> <span class="c-${cl} lb">${LBL[cl]}</span>`+(BAD.includes(cl)?`<br><small>Better was <b>${R.bestSan[R.i-1]}</b></small>`:''):`<b>${pre}${s}</b> <small>analysing…</small>`}
 $('rvinfo').innerHTML=t;
 const pe=R.i==R.N?R.endv:R.pe[R.i],wp=pe===undefined?50:wcf(pe),f=$('evf');f.style.height=wp+'%';f.style.top=R.flip?'0':'auto';f.style.bottom=R.flip?'auto':'0';
-const lb=(n,c)=>n==c?n:n+' ('+c+')',W=lb(R.names[0],'White'),K=lb(R.names[1],'Black');$('rvt').textContent=R.flip?W:K;$('rvb2').textContent=R.flip?K:W}
-function rvList(){const R=RV;if(!R)return;let h='';for(let i=0;i<R.N;i++){if(i%2==0)h+=`<span class="mn">${i/2+1}.</span>`;const cl=R.cls[i],sy=cl&&BADGE[cl]&&cl!='best'?BADGE[cl]:'';
+const lb=(n,c)=>n==c?n:n+' ('+c+')',W=lb(R.names[0],'White'),K=lb(R.names[1],'Black');$('rvt').textContent=R.flip?W:K;$('rvb2').textContent=R.flip?K:W;const ci=capInfo(bd);$('rkt').innerHTML=capHTML(ci,R.flip?'w':'b');$('rkb').innerHTML=capHTML(ci,R.flip?'b':'w')}
+function rvList(){const R=RV;if(!R)return;let h='';for(let i=0;i<R.N;i++){if(i%2==0)h+=`<span class="mn">${i/2+1}.</span>`;const cl=R.cls[i],sy=cl&&!['best','excellent','good','forced','book'].includes(cl)?BADGE[cl]:'';
 h+=`<button class="mvi${R.i==i+1?' on':''}${cl?' c-'+cl:''}" data-i="${i+1}">${R.sans[i]}${sy?'<em>'+sy+'</em>':''}</button>`}
 const ml=$('rvml');ml.innerHTML=h;const on=ml.querySelector('.on');if(on)ml.scrollTop=on.offsetTop-ml.clientHeight/2}
-function rvGraph(){const R=RV;if(!R)return;const W=300,H=64,xs=j=>R.N?j/R.N*W:0;let d='';
-for(let j=0;j<=R.N;j++){const v=j==R.N?R.endv:R.pe[j],y=H*(1-(v===undefined?50:wcf(v))/100);d+=(j?'L':'M')+xs(j).toFixed(1)+' '+y.toFixed(1)}
-$('rvg').innerHTML=`<rect width="${W}" height="${H}" fill="#26231e"/><path d="${d}L${W} ${H}L0 ${H}Z" fill="#f0ece0"/><line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="#c98f1a" stroke-width=".8" stroke-dasharray="3 3"/><line x1="${xs(R.i)}" y1="0" x2="${xs(R.i)}" y2="${H}" stroke="#f0b429" stroke-width="1.6"/>`}
+function rvGraphSVG(H,cur){const R=RV,W=300,xs=j=>R.N?j/R.N*W:0,yv=j=>{const v=j==R.N?R.endv:R.pe[j];return H*(1-(v===undefined?50:wcf(v))/100)};let d='',dots='';
+for(let j=0;j<=R.N;j++)d+=(j?'L':'M')+xs(j).toFixed(1)+' '+yv(j).toFixed(1);
+for(let k=0;k<R.N;k++){const c=R.cls[k];if(c&&KEYC.includes(c)){dots+=`<circle class="c-${c}" cx="${xs(k+1).toFixed(1)}" cy="${yv(k+1).toFixed(1)}" r="3.6" style="fill:var(--cc)" stroke="#000" stroke-width=".6"/>`}}
+return `<rect width="${W}" height="${H}" fill="#26231e"/><path d="${d}L${W} ${H}L0 ${H}Z" fill="#f0ece0"/><line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="#c98f1a" stroke-width=".8" stroke-dasharray="3 3"/>`+(cur?`<line x1="${xs(R.i)}" y1="0" x2="${xs(R.i)}" y2="${H}" stroke="#f0b429" stroke-width="1.6"/>`:'')+dots}
+function rvGraph(){if(!RV)return;$('rvg').innerHTML=rvGraphSVG(64,true);$('rvg2').innerHTML=rvGraphSVG(84,false)}
+function rvStart(i){$('rvS').hidden=true;$('rvM').hidden=false;$('rvfl').hidden=false;RV.i=Math.max(0,Math.min(RV.N,i));rvAll();window.scrollTo(0,0)}
 function rvGo(n){if(!RV)return;RV.i=Math.max(0,Math.min(RV.N,n));rvAll();snd(430,.05)}
 $('rvq').onclick=rvOpen;$('rvb').onclick=rvOpen;
-$('rvbk').onclick=()=>{if(RV)RV.stop=true;ab=false;dl=1e15;show(false)};
+$('rvbk').onclick=()=>{if(RV&&!$('rvM').hidden){$('rvM').hidden=true;$('rvS').hidden=false;$('rvfl').hidden=true;window.scrollTo(0,0);return}if(RV)RV.stop=true;ab=false;dl=1e15;show(false)};
+$('rvgo').onclick=()=>{if(RV)rvStart(0)};
+$('rvg2').onclick=e=>{if(!RV)return;const r=e.currentTarget.getBoundingClientRect();rvStart(Math.round((e.clientX-r.left)/r.width*RV.N))};
 $('rvfl').onclick=()=>{if(RV){RV.flip=!RV.flip;rvRender()}};
 $('rv0').onclick=()=>rvGo(0);$('rv1').onclick=()=>rvGo(RV.i-1);$('rv2').onclick=()=>rvGo(RV.i+1);$('rv3').onclick=()=>rvGo(RV.N);
 $('rvml').onclick=e=>{const b=e.target.closest('.mvi');if(b)rvGo(+b.dataset.i)};
 $('rvg').onclick=e=>{if(!RV)return;const r=e.currentTarget.getBoundingClientRect();rvGo(Math.round((e.clientX-r.left)/r.width*RV.N))};
 $('rvpgn').onclick=()=>{if(!LG)return;const x=new Chess();for(const m of LG.moves)x.move({from:m.f,to:m.t,promotion:m.p||undefined});const pg=x.pgn(),sh=()=>dlg(pg,[['Close']]);
 try{navigator.clipboard.writeText(pg).then(()=>dlg('PGN copied to clipboard.',[['OK']]),sh)}catch(e){sh()}};
-document.addEventListener('keydown',e=>{if(!RV||$('rv').hidden)return;const k=e.key;if(k=='ArrowLeft')rvGo(RV.i-1);else if(k=='ArrowRight')rvGo(RV.i+1);else if(k=='ArrowUp'||k=='Home')rvGo(0);else if(k=='ArrowDown'||k=='End')rvGo(RV.N)});
+document.addEventListener('keydown',e=>{if(!RV||$('rv').hidden||$('rvM').hidden)return;const k=e.key;if(k=='ArrowLeft')rvGo(RV.i-1);else if(k=='ArrowRight')rvGo(RV.i+1);else if(k=='ArrowUp'||k=='Home')rvGo(0);else if(k=='ArrowDown'||k=='End')rvGo(RV.N)});
 
 setInterval(()=>{const n=Date.now(),dt=(n-lt)/1000;lt=n;if(mode=='online'){olTick();return}
 if(!g||over||mode=='puzzle'||$('game').hidden||!TC[tc][1]||g.history().length<2)return;
