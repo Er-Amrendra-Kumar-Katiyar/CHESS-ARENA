@@ -1,6 +1,6 @@
 // Chess Arena service worker: lets the app install and open without internet.
 // App files are fetched from the network first, so a new upload shows up straight away.
-const V = 'chess-arena-v2';
+const V = 'chess-arena-v3';
 const CORE = ['./', './index.html', './firebase-config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 const LIBS = ['cdnjs.cloudflare.com', 'www.gstatic.com'];
@@ -18,8 +18,8 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  // Versioned libraries (chess engine, Firebase SDK): cache first.
-  if (LIBS.includes(u.hostname)) {
+  // Versioned libraries (chess.js, Firebase SDK) and the Stockfish files in /engine/: cache first.
+  if (LIBS.includes(u.hostname) || (u.origin === self.location.origin && u.pathname.includes('/engine/'))) {
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
       if (res.ok || res.type === 'opaque') { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
       return res;

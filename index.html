@@ -145,6 +145,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 .fx{background:none;border:0;color:var(--mut);font-size:20px;padding:4px 6px;flex:none}#fr h3{margin:18px 0 4px}#frMsg{min-height:18px;margin-top:8px;font-size:13px}
 #cd .chips{justify-content:center;margin:6px 0 12px}#cd .mut{margin-top:6px}
 #cd .box .chip{width:auto;margin:0;padding:8px 12px;border-radius:20px;background:var(--bg);color:var(--fg);border:1px solid var(--line);font-size:14px}#cd .box .chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}#frbk{left:4px}
+.sfst{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}.sfst button{flex:none;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:13px}
 </style>
 </head>
 <body>
@@ -251,11 +252,13 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <h3>Board colour</h3><div class="chips" id="bts"></div>
 <div id="pvw"></div>
 <h3>Computer level</h3><div class="chips" id="lvs"></div>
+<div id="sfst" class="sfst"><span>Engine: built-in</span><button id="sft" hidden>⏱ Test speed</button></div>
 <button class="big" data-m="ai">🤖 Play vs Computer</button>
 <button class="big" data-m="pvp">👥 2 Players (same phone)</button>
 <button class="big" data-m="puzzle">🧩 Puzzles (find the mate)</button>
 <button class="big" id="rvb" disabled>📊 Review last game</button>
 <button class="big" id="rl">📖 Rules of Chess</button>
+<button class="big" id="rsm" hidden>▶ Resume your online game</button>
 <button class="big" id="onb">🌐 Play online</button>
 <button class="big" id="frb">👥 Friends &amp; challenges<em id="frBadge" class="nbdg" hidden>0</em></button>
 <button class="big" id="inst" hidden>📲 Install Chess Arena app</button>
@@ -290,7 +293,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <div id="rvop"></div>
 <div id="rvtab"></div>
 <button id="rvgo" class="go">Start Review</button>
-<p class="rvnote">Analysis is done by the built-in engine on your device, so it is approximate. Ratings are rough estimates.</p>
+<p class="rvnote">Analysis runs on your device (Stockfish when available, otherwise the built-in engine). Ratings are rough estimates.</p>
 </div>
 <div id="rvM" hidden>
 <div class="bar"><span class="pl"><span id="rvt"></span><span id="rkt" class="cap"></span></span></div>
@@ -301,7 +304,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <svg id="rvg" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>
 <div id="rvml"></div>
 <button id="rvpgn">&#128203; Copy PGN</button>
-<p class="rvnote">Analysis is done by the built-in engine on your device, so it is approximate.</p>
+<p class="rvnote">Analysis runs on your device (Stockfish when available).</p>
 </div>
 </div>
 </main>
@@ -323,6 +326,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <h4>Check</h4><ul><li>If your king is attacked you must escape, block or capture the attacker. You can never make a move that leaves your own king in check.</li></ul>
 <h4>Ways a game ends</h4><ul><li>Checkmate, resignation, or the opponent running out of time.</li><li>Draw: stalemate (no legal move, not in check), insufficient material, threefold repetition (declared automatically here), 50 moves with no pawn move or capture, or agreement.</li><li>If a player runs out of time but the opponent cannot possibly checkmate, the game is a draw.</li></ul>
 <h4>Clock</h4><ul><li>Clocks start after both sides have moved. Formats like 3+2 mean 3 minutes plus 2 seconds added after every move.</li></ul>
+<h4>Credits</h4><ul><li>Chess engine: Stockfish (stockfishchess.org), free software under the GNU GPL v3, via Stockfish.js by Nathan Rugg.</li><li>Rules engine: chess.js.</li></ul>
 <button id="rc">Close</button></div></div>
 <div id="pm" hidden><div class="box"><p>Promote to</p><div id="pr" class="pr"></div></div></div>
 <div id="ov" hidden><div class="box"><p id="res"></p><button id="nx"></button><button class="sec" id="adf" hidden></button><button class="sec" id="rvq" hidden>📊 Review game</button><button class="sec" id="mn">Menu</button></div></div>
@@ -331,7 +335,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <script>
 const P={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'},V={p:100,n:320,b:330,r:500,q:900,k:0};
 const TC=[['Bullet 1+0',60,0],['Blitz 3+2',180,2],['Blitz 5+0',300,0],['Rapid 10+0',600,0],['Rapid 15+10',900,10],['Classical 30',1800,0],['No clock',0,0]];
-const LV=[['Easy',1],['Medium',2],['Hard',3]];
+const LV=[['Easy',1],['Medium',2],['Hard',3],['Expert',4]];
 const PZ=[
 {f:'6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1',s:'a1a8'},
 {f:'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1',s:'f3f7'},
@@ -376,7 +380,47 @@ function search(x,d,a,b){if((++nn&255)==0&&(Date.now()>dl||nn>NL))ab=true;if(ab)
 ms.sort(ord);const w=x.turn()=='w';let v=w?-1e9:1e9;
 for(const m of ms){mv(x,m);const s=search(x,d-1,a,b);x.undo();
 if(w){if(s>v)v=s;if(v>a)a=v}else{if(s<v)v=s;if(v<b)b=v}if(b<=a)break}return v}
-function aiMove(){busy=true;render();setTimeout(()=>{const d=LV[lv][1],ms=g.moves({verbose:true}).sort(ord);let best=ms[0],bs=1e9;dl=Date.now()+(d>=3?2500:d==2?1200:400);ab=false;nn=0;
+// ----- Stockfish: runs on the player's own device in a Web Worker; the built-in engine is the fallback
+const SF_PATH='engine/stockfish-19-lite-single.js',RVD=12;
+const SF={w:null,st:'off',cb:null,q:Promise.resolve(),name:'Stockfish',n:0};
+const SFLV=[{skill:0,depth:1,rand:.25,minT:500},{skill:5,depth:5,movetime:300,minT:500},{skill:12,depth:10,movetime:800,minT:400},{skill:20,movetime:1500,minT:300}];
+function sfBadge(){const e=$('sfst');if(!e)return;const b=$('sft');
+e.firstChild.textContent=SF.st=='ready'?'Engine: Stockfish ✓ (runs on your phone)':SF.st=='loading'?'Engine: loading Stockfish…':'Engine: built-in';b.hidden=SF.st!='ready'}
+function sfInit(){if(SF.st!='off')return;if(typeof Worker=='undefined'||location.protocol=='file:'){SF.st='fail';sfBadge();return}
+SF.st='loading';sfBadge();const to=setTimeout(()=>{if(SF.st=='loading'){SF.st='fail';try{SF.w.terminate()}catch(e){}sfBadge()}},20000);
+try{SF.w=new Worker(SF_PATH)}catch(e){clearTimeout(to);SF.st='fail';sfBadge();return}
+SF.w.onerror=e=>{clearTimeout(to);SF.st='fail';sfBadge();try{SF.w.terminate()}catch(x){}if(SF.cb)SF.cb(null)};
+SF.w.onmessage=e=>{const l=String(e.data==null?'':e.data).trim();if(l.startsWith('id name '))SF.name=l.slice(8);
+ if(l=='uciok')SF.w.postMessage('isready');else if(l=='readyok'&&SF.st=='loading'){clearTimeout(to);SF.st='ready';sfBadge()}
+ if(SF.cb)SF.cb(l)};
+SF.w.postMessage('uci')}
+function sfGo(fen,o){o=o||{};const job=()=>new Promise(res=>{if(SF.st!='ready'){res(null);return}SF.n++;
+ const stm=fen.split(' ')[1]=='b'?-1:1,info={};let done=false;
+ const fin=r=>{if(done)return;done=true;clearTimeout(tmr);SF.cb=null;res(r)};
+ const tmr=setTimeout(()=>{try{SF.w.postMessage('stop')}catch(e){}setTimeout(()=>fin(null),3000)},(o.movetime||0)+15000);
+ SF.cb=l=>{if(l===null){fin(null);return}
+  if(l.startsWith('info ')&&l.indexOf(' score ')>0){const mp=+((l.match(/ multipv (\d+)/)||[0,1])[1]),sm=l.match(/ score (cp|mate) (-?\d+)/),pv=l.match(/ pv (\S+)/);
+   if(sm){let v=+sm[2];if(sm[1]=='mate')v=(v>0?1:-1)*(1e5-Math.abs(v)*10);info[mp]={cp:v*stm,mv:pv?pv[1]:null}}}
+  else if(l.startsWith('bestmove')){const b=l.split(/\s+/)[1];fin({best:b&&b!='(none)'?b:null,cp:info[1]?info[1].cp:null,cp2:info[2]?info[2].cp:null})}};
+ const c=[];if(o.newgame)c.push('ucinewgame');c.push('setoption name Skill Level value '+(o.skill==null?20:o.skill),'setoption name MultiPV value '+(o.multipv||1),'position fen '+fen);
+ let go='go';if(o.depth)go+=' depth '+o.depth;if(o.movetime)go+=' movetime '+o.movetime;if(go=='go')go+=' depth 12';c.push(go);
+ try{c.forEach(x=>SF.w.postMessage(x))}catch(e){fin(null)}});
+ const p=SF.q.then(job,job);SF.q=p.catch(()=>{});return p}
+const legalUci=(x,u)=>u?x.moves({verbose:true}).find(m=>m.from+m.to==u.slice(0,4)&&(m.promotion||'')==(u[4]||'')):null;
+async function aiMove(){if(SF.st!='ready'){aiMoveBuiltin();return}busy=true;render();const t0=Date.now(),L=SFLV[lv]||SFLV[1],gid=g;let m=null;
+ const ms=g.moves({verbose:true});if(L.rand&&Math.random()<L.rand)m=ms[Math.random()*ms.length|0];
+ else{const r=await sfGo(g.fen(),{skill:L.skill,depth:L.depth,movetime:L.movetime});if(g!==gid)return;if(r)m=legalUci(g,r.best)}
+ if(!m){busy=false;if(!over&&g===gid&&mode=='ai')aiMoveBuiltin();return}
+ const wait=(L.minT||0)-(Date.now()-t0);if(wait>0)await new Promise(r=>setTimeout(r,wait));
+ if(g!==gid||over||mode!='ai'){return}busy=false;put(m.from,m.to,m.promotion);after()}
+async function sfSpeed(){if(SF.st!='ready')return;dlg('Testing engine speed…\nThis takes about 15 seconds.',[]);
+ const F=['rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1','r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7','8/5pk1/6p1/3R4/7P/6P1/r4PK1/8 b - - 0 40'];
+ const out=[];for(let i=0;i<SFLV.length;i++){const L=SFLV[i];let t=0;for(const f of F){const a=performance.now();await sfGo(f,{skill:L.skill,depth:L.depth,movetime:L.movetime});t+=performance.now()-a}out.push(LV[i][0]+': '+Math.round(t/F.length)+' ms per move')}
+ let t=0;for(const f of F){const a=performance.now();await sfGo(f,{skill:20,depth:RVD,multipv:2,newgame:true});t+=performance.now()-a}
+ out.push('Game review: '+Math.round(t/F.length)+' ms per move');
+ dlg(SF.name+'\n\n'+out.join('\n')+'\n\n(Easy and Medium also wait about half a second so moves do not appear instantly.)',[['OK']])}
+setTimeout(sfInit,800);$('sft').onclick=sfSpeed;
+function aiMoveBuiltin(){busy=true;render();setTimeout(()=>{const d=LV[lv][1],ms=g.moves({verbose:true}).sort(ord);let best=ms[0],bs=1e9;dl=Date.now()+(d>=3?2500:d==2?1200:400);ab=false;nn=0;
 const mxd=d>=3?5:d;let pm=ms;
 for(let k=1;k<=mxd;k++){let cb=null,cs=1e9;const sc=[];
 for(const m of pm){mv(g,m);let s=g.in_threefold_repetition()?0:search(g,k-1,-1e9,1e9);g.undo();if(ab)break;s+=Math.random()*(d==1?150:d==2?25:2);sc.push([s,m]);if(s<cs){cs=s;cb=m}}
@@ -388,7 +432,7 @@ const m=mv(g,{from:f,to:t,promotion:pr});if(!m)return null;last=[f,t];anim=[f,t,
 if(inc&&TC[tc][1]&&g.history().length>2)clk[m.color=='w'?0:1]+=inc;return m}
 function after(){render();if(g.game_over()){if(g.in_checkmate())finish('♚ Checkmate! '+(g.turn()=='w'?'Black':'White')+' wins');else finish('🤝 Draw by '+(g.in_stalemate()?'stalemate':g.insufficient_material()?'insufficient material':g.in_threefold_repetition()?'threefold repetition':'the 50-move rule'))}
 else if(mode=='ai'&&g.turn()=='b')aiMove()}
-function finish(t){snd(600,.3);over=true;saveLast(t);$('res').textContent=t;$('nx').textContent=mode=='online'?'🔁 Rematch':mode=='puzzle'?'Next puzzle →':'New game';$('nx').disabled=false;$('ov').hidden=false;if(mode=='online')adfCheck();else $('adf').hidden=true}
+function finish(t){snd(600,.3);if(mode=='online')rcClear();over=true;saveLast(t);$('res').textContent=t;$('nx').textContent=mode=='online'?'🔁 Rematch':mode=='puzzle'?'Next puzzle →':'New game';$('nx').disabled=false;$('ov').hidden=false;if(mode=='online')adfCheck();else $('adf').hidden=true}
 $('nx').onclick=()=>mode=='online'?olRematch():mode=='puzzle'?loadPz(pz+1):start(mode);
 $('mn').onclick=$('bk').onclick=()=>leaveOnline();
 $('fl').onclick=()=>{flip=!flip;render()};
@@ -418,7 +462,8 @@ const app=a.initializeApp(C),auth=au.getAuth(app);AU=au;AUTH=auth;try{await au.g
 const u0=await new Promise(res=>{const un=au.onAuthStateChanged(auth,x=>{un();res(x)})});
 UID=(u0||(await au.signInAnonymously(auth)).user).uid;DB=d.getDatabase(app);FB=d;acctRender(auth.currentUser);
 au.onAuthStateChanged(auth,x=>{if(x){UID=x.uid;acctRender(x);if(gUser(x))frInit();else frStop()}else{frStop();au.signInAnonymously(auth).catch(()=>{})}});
-d.onValue(d.ref(DB,'.info/serverTimeOffset'),x=>{OFFS=x.val()||0});return true}
+d.onValue(d.ref(DB,'.info/serverTimeOffset'),x=>{OFFS=x.val()||0});
+d.onValue(d.ref(DB,'.info/connected'),x=>{const v=!!x.val();if(v)NETSEEN=1;const was=NETOK;NETOK=v||!NETSEEN;if(was!==NETOK&&mode=='online'&&!$('game').hidden)render()});return true}
 catch(e){say('Could not connect: '+(e.code||e.message));return false}}
 function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.random()*A.length|0];return c}
 async function olCreate(){say('Connecting…');if(!await fbInit())return;
@@ -430,13 +475,14 @@ say('Connecting…');if(!await fbInit())return;
 const st=await olTryJoin(code);if(st=='w'||st=='b'){olAttach(code,st);return}
 say(st=='missing'?'Room not found.':st=='full'?'This room is already full.':'Could not join. Please try again.')}
 function olAttach(code,color,opt){if(OL.unsub)OL.unsub();qLeave();chEnd(true);opt=opt||{};
-OL={color,code,moves:[],times:[],secs:0,inc:0,live:false,unsub:null,to:0,ill:0,offer:0,wn:'White',bn:'Black',q:opt.q||null,rm:!!opt.rm,hb:null,mk:0,jn:0,ch:opt.ch||null,chU:null,wt:0,r:null};
+OL={color,code,moves:[],times:[],secs:0,inc:0,live:false,unsub:null,to:0,ill:0,offer:0,wn:'White',bn:'Black',q:opt.q||null,rm:!!opt.rm,rcs:rcSave(code,color),hb:null,mk:0,jn:0,ch:opt.ch||null,chU:null,wt:0,r:null};
 if(OL.ch)OL.chU=FB.onValue(FB.ref(DB,'challenges/'+OL.ch.to+'/'+UID),sn=>{const v=sn.val();if(mode!='online'||OL.live||!OL.ch)return;if(!v||v.status=='declined'){const nm=OL.ch.name;chEnd(true);leaveOnline();dlg(v?nm+' declined your challenge.':'The challenge was cancelled.',[['OK']])}},()=>{});
 if(OL.q)OL.hb=setInterval(()=>{if(OL.q&&FB)FB.set(FB.ref(DB,'queue/'+OL.q+'/'+UID+'/t'),FB.serverTimestamp()).catch(()=>{})},45000);$('on').hidden=true;
 mode='online';over=false;busy=false;sel=null;tg=[];last=null;anim=null;intro=true;g=new Chess();flip=color=='b';clk=[0,0];
 $('ov').hidden=true;$('dg').hidden=true;show(true);render();
 OL.unsub=FB.onValue(FB.ref(DB,'rooms/'+code),olSnap,e=>{dlg('Connection error: '+(e.code||e.message),[['OK',leaveOnline]])})}
-function leaveOnline(){qLeave();chEnd(true);if(OL.unsub){OL.unsub();OL.unsub=null}if(mode=='online')mode='';$('dg').hidden=true;$('pm').hidden=true;over=true;$('ov').hidden=true;show(false)}
+function leaveOnline(){const keep=mode=='online'&&!over&&OL.live;if(!keep)rcClear();qLeave();chEnd(true);if(OL.unsub){OL.unsub();OL.unsub=null}if(mode=='online')mode='';$('dg').hidden=true;$('pm').hidden=true;over=true;$('ov').hidden=true;show(false);if(keep)setTimeout(()=>rcCheck(false),300)}
+
 function olShare(){const t='Join my chess game! Room code: '+OL.code+'  '+location.origin+location.pathname+'?room='+OL.code;
 try{if(navigator.share)navigator.share({text:t});else navigator.clipboard.writeText(t)}catch(e){}}
 function waitDlg(){if(OL.q){dlg('Looking for an opponent…\n'+TC.find(t=>t[1]+'_'+t[2]==OL.q)?.[0]+'\nThis can take a minute.',[['Cancel',leaveOnline,1]]);return}
@@ -569,6 +615,15 @@ if(d.cha)chAccept(d.cha);else if(d.chd)chDecline(d.chd);else if(d.rqa)frAcceptRe
 else if(d.chl)cdOpen(d.chl);else if(d.rm)frRemove(d.rm)};
 setInterval(()=>{if(FR.on&&!$('fr').hidden)frProfiles()},60000);
 {const fc=new URLSearchParams(location.search).get('friend');if(fc&&/^[A-Za-z2-9]{6}$/.test(fc)){FR.pend=fc.toUpperCase();setTimeout(()=>{if(FR.pend){const c=FR.pend;frOpen();$('frCode').value=c;if(FR.on)FR.pend=null}},5600)}}
+// ----- reconnect: remember the live room on this device and offer to resume it
+let NETOK=true,NETSEEN=0;
+function rcSave(code,color){try{localStorage.setItem('ca_room',JSON.stringify({code,color,t:Date.now()}))}catch(e){}return 1}
+function rcClear(){try{localStorage.removeItem('ca_room')}catch(e){}const b=$('rsm');if(b)b.hidden=true}
+async function rcCheck(ask){let s=null;try{s=JSON.parse(localStorage.getItem('ca_room')||'null')}catch(e){}if(!s||!s.code)return;
+if(mode=='online'&&!over)return;if(Date.now()-(s.t||0)>6*3600e3){rcClear();return}if(!await fbInit())return;
+try{const r=(await FB.get(FB.ref(DB,'rooms/'+s.code))).val();if(!r||r.result||(r.white!==UID&&r.black!==UID)){rcClear();return}
+const col=r.white===UID?'w':'b',go=()=>{$('dg').hidden=true;olAttach(s.code,col)};const b=$('rsm');b.hidden=false;b.onclick=go;
+if(ask&&$('dg').hidden&&$('home').hidden===false){$('on').hidden=true;dlg('You have an unfinished online game (room '+s.code+').\nResume it?',[['▶ Resume',go],['Not now',null,1]])}}catch(e){}}
 // ----- install as an app (PWA)
 let DP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;$('inst').hidden=false});
 window.addEventListener('appinstalled',()=>{DP=null;$('inst').hidden=true});
@@ -576,7 +631,7 @@ $('inst').onclick=async()=>{if(!DP)return;DP.prompt();try{await DP.userChoice}ca
 if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('oq').onclick=olQuick;
 $('acIn').onclick=gIn;$('acOut').onclick=gOut;
-{const C=window.FIREBASE_CONFIG;if(C&&C.apiKey&&!/PASTE/.test(C.apiKey))fbInit()}
+{const C=window.FIREBASE_CONFIG;if(C&&C.apiKey&&!/PASTE/.test(C.apiKey)){fbInit();setTimeout(()=>rcCheck(true),5700)}}
 $('onb').onclick=()=>{$('onT').textContent=TC[tc][0];say('');$('on').hidden=false};
 $('ox').onclick=()=>{$('on').hidden=true};$('oc').onclick=olCreate;$('ojb').onclick=()=>olJoin($('oj').value);
 {const q=new URLSearchParams(location.search).get('room');if(q){$('oj').value=q.toUpperCase().slice(0,5);$('onb').click()}}
@@ -586,8 +641,9 @@ function promo(f,q){const c=g.turn();$('pr').innerHTML=['q','r','b','n'].map(t=>
 $('pr').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('pm').hidden=true;if(put(f,q,b.dataset.t))after()}}
 function snd(f,d,v){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),n=AC.createGain();o.type='triangle';o.frequency.value=f;n.gain.setValueAtTime(v||.15,AC.currentTime);n.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(n);n.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 $('rt').onclick=()=>mode=='online'?leaveOnline():mode=='puzzle'?loadPz(pz):start(mode);
-$('ht').onclick=()=>{if(over||busy||hints<1||(mode=='ai'&&g.turn()!='w'))return;let f,t=null;
-if(mode=='puzzle'){f=PZ[pz].s.slice(0,2)}else{const ms=g.moves({verbose:true}).sort(ord),w=g.turn()=='w';let bs=w?-1e9:1e9;
+$('ht').onclick=async()=>{if(over||busy||hints<1||(mode=='ai'&&g.turn()!='w'))return;let f,t=null;
+if(mode=='puzzle'){f=PZ[pz].s.slice(0,2)}else if(SF.st=='ready'){busy=true;$('st').textContent='Finding a hint…';const gid=g,r=await sfGo(g.fen(),{skill:20,depth:14,movetime:700});busy=false;if(g!==gid||over)return;const m=r&&legalUci(g,r.best);if(m){f=m.from;t=m.to}}
+if(!f&&mode!='puzzle'){const ms=g.moves({verbose:true}).sort(ord),w=g.turn()=='w';let bs=w?-1e9:1e9;
 for(const m of ms){mv(g,m);const s=search(g,1,-1e9,1e9);g.undo();if(w?s>bs:s<bs){bs=s;f=m.from;t=m.to}}}
 hints--;$('hc').textContent=hints;sel=f;tg=t?[t]:[];render()};
 $('un').onclick=()=>{if(over||busy||mode=='puzzle')return;g.undo();if(mode=='ai')g.undo();last=null;sel=null;tg=[];render()};
@@ -619,7 +675,7 @@ $('nt').textContent=pzm?'Puzzle '+(pz+1)+'/'+PZ.length:nm(top);$('nb').textConte
 if(pzm){$('kt').innerHTML=$('kb').innerHTML=''}else{const ci=capInfo(bd);$('kt').innerHTML=capHTML(ci,top);$('kb').innerHTML=capHTML(ci,bot)}
 $('ct').hidden=$('cb').hidden=pzm;$('un').parentElement.hidden=pzm||mode=='online';$('ht').parentElement.hidden=mode=='online';$('rt').parentElement.hidden=mode=='online';$('hd').textContent=pzm?'PUZZLE '+(pz+1):mode=='online'?'ONLINE · '+OL.code:mode=='ai'?'LEVEL '+(lv+1)+' · '+LV[lv][0].toUpperCase():'2 PLAYERS';$('st').className=busy?'think':'';
 const t=g.turn()=='w'?'White':'Black';
-$('st').textContent=busy?'Computer is thinking…':pzm?t+' to move: mate in one':(mode=='online'?(g.turn()==OL.color?'Your move':'Opponent to move'):t+' to move')+(g.in_check()?' · Check!':'');
+$('st').textContent=busy?'Computer is thinking…':pzm?t+' to move: mate in one':(mode=='online'?(!NETOK?'⚠ Connection lost, reconnecting…':g.turn()==OL.color?'Your move':'Opponent to move'):t+' to move')+(g.in_check()?' · Check!':'');
 $('mv').textContent=g.history().map((m,i)=>(i%2?'':(Math.floor(i/2)+1)+'. ')+m).join(' ');$('mv').scrollTop=1e5;clocks()}
 function clocks(){if(mode=='puzzle')return;const top=flip?0:1,bot=flip?1:0,tn=g.turn()=='w'?0:1;
 $('ct').textContent=fmt(clk[top]);$('cb').textContent=fmt(clk[bot]);
@@ -659,10 +715,27 @@ const x=new Chess(),fens=[x.fen()],sans=[],mvs=[];
 for(const m of LG.moves){const r=x.move({from:m.f,to:m.t,promotion:m.p||undefined});if(!r)break;sans.push(r.san);mvs.push({f:m.f,t:m.t,p:m.p||'',c:r.color});fens.push(x.fen())}
 const N=sans.length,endv=x.in_checkmate()?(x.turn()=='w'?-1e5:1e5):x.in_draw()?0:ev(x);
 const bk=bookInfo(sans);
-RV={N,fens,sans,mvs,flip:!!LG.flip,i:0,an:0,stop:false,done:false,best:[],bestSan:[],bestMv:[],pe:[],cls:[],loss:[],acc:{w:[],b:[]},endv,names:LG.names||['White','Black'],book:bk.isB,open:bk.name,res:LG.res||''};
+RV={sf:SF.st=='ready',N,fens,sans,mvs,flip:!!LG.flip,i:0,an:0,stop:false,done:false,best:[],bestSan:[],bestMv:[],pe:[],cls:[],loss:[],acc:{w:[],b:[]},endv,names:LG.names||['White','Black'],book:bk.isB,open:bk.name,res:LG.res||''};
 over=true;$('home').hidden=true;$('game').hidden=true;$('rv').hidden=false;$('rvS').hidden=false;$('rvM').hidden=true;$('rvfl').hidden=true;$('rvan').hidden=false;$('rvtab').innerHTML='';$('rvmsg').textContent='Analysing your game…';$('rvop').textContent=RV.open;$('rvpb').style.width='0';$('rvpt').textContent='Analysing…';
 rvAll();setTimeout(anStep,40)}
-function anStep(){if(!RV||RV.stop)return;const R=RV,k=R.an;if(k>=R.N){anDone();return}
+async function sfEvalPos(R,k){const x=new Chess(R.fens[k]);if(x.game_over())return{cp:x.in_checkmate()?(x.turn()=='w'?-1e5:1e5):0,best:null,cp2:null,n:0};
+const r=await sfGo(R.fens[k],{skill:20,depth:RVD,multipv:2,newgame:true});if(!r||r.cp==null)return null;r.n=x.moves().length;return r}
+async function anStepSF(){const R=RV;if(!R||R.stop||R.sfRun)return;R.sfRun=1;
+if(!R.E){const e0=await sfEvalPos(R,0);if(RV!==R||R.stop)return;if(!e0){R.sf=false;R.sfRun=0;setTimeout(anStep,0);return}R.E=[e0]}
+while(R.an<R.N){const k=R.an,e1=await sfEvalPos(R,k+1);if(RV!==R||R.stop)return;if(!e1){R.sf=false;R.sfRun=0;setTimeout(anStep,0);return}
+R.E[k+1]=e1;sfClassify(R,k);R.an=k+1;$('rvpb').style.width=Math.round(R.an/R.N*100)+'%';$('rvpt').textContent='Analysing with Stockfish… '+R.an+'/'+R.N;
+if(R.i==k+1)rvRender();if(R.an%3==0){rvGraph();rvList()}await new Promise(r=>setTimeout(r,0))}
+R.endv=R.E[R.N].cp;R.sfRun=0;anDone()}
+function sfClassify(R,k){const E0=R.E[k],E1=R.E[k+1],pl=R.mvs[k],w=pl.c=='w',x=new Chess(R.fens[k]);
+const uci=pl.f+pl.t+(pl.p||''),isBest=!!E0.best&&E0.best==uci,mb=mwp(E0.cp,w),mq=isBest?mb:mwp(E1.cp,w),loss=Math.max(0,mb-mq);
+let cl;if(R.book[k])cl='book';else if(E0.n==1)cl='forced';
+else if(isBest||loss<0.5){const m2=E0.cp2==null?null:mwp(E0.cp2,w),pm=legalUci(x,uci);
+ if(pm&&mq>=45&&mb<97&&isSac(x,pm))cl='brilliant';else if(m2!=null&&mb-m2>=20&&mb>=30&&mb<=97)cl='great';else cl='best'}
+else if(loss<2)cl='excellent';else if(loss<5)cl='good';else if(loss<10)cl='inacc';
+else{cl=loss<20?'mistake':'blunder';if(k>0&&['mistake','blunder','miss'].includes(R.cls[k-1])&&mq>=40)cl='miss'}
+const ls=cl=='book'?0:loss,bm=legalUci(x,E0.best);R.pe[k]=E0.cp;R.cls[k]=cl;R.loss[k]=ls;R.bestSan[k]=bm?bm.san:'';R.bestMv[k]=bm?[bm.from,bm.to]:null;
+R.acc[pl.c].push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*ls)-3.1669)))}
+function anStep(){if(!RV||RV.stop)return;if(RV.sf){anStepSF();return}const R=RV,k=R.an;if(k>=R.N){anDone();return}
 const x=new Chess(R.fens[k]),ms=x.moves({verbose:true}).sort(ord),pl=R.mvs[k],w=pl.c=='w';let sc=null;ab=false;dl=1e15;nn=0;NL=1/0;
 for(let d=1;d<=2;d++){if(d>1){nn=0;NL=4000}const a=[];for(const m of ms){mv(x,m);a.push(search(x,d-1,-1e9,1e9));x.undo();if(ab)break}if(ab)break;sc=a}
 ab=false;NL=1/0;
