@@ -245,7 +245,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <div id="home">
 <div class="hdr">♞ CHESS ARENA</div>
 <div id="acct" class="acct" hidden><span id="acAv" class="av">👤</span><img id="acImg" alt="" hidden referrerpolicy="no-referrer"><div class="nm"><b id="acName">Guest</b><small id="acSub">Sign in to keep your name</small></div><button id="acIn" class="gbtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Sign in</button><button id="acOut" class="obtn" hidden>Sign out</button></div>
-<p class="mut">100% free · play online &amp; offline</p>
+<p class="mut">100% free · play online &amp; offline · <span id="verTag">v1.4.0</span></p>
 <h3>Time control</h3><div class="chips" id="tcs"></div>
 <h3>Piece design</h3><div class="chips" id="pds"></div>
 <h3>Piece colours</h3><div class="chips" id="pss"></div>
@@ -257,6 +257,7 @@ i.w{--ey:#111}i.b{--ey:#e6e6e6}
 <button class="big" data-m="pvp">👥 2 Players (same phone)</button>
 <button class="big" data-m="puzzle">🧩 Puzzles (find the mate)</button>
 <button class="big" id="rvb" disabled>📊 Review last game</button>
+<button class="big" id="abt">ℹ️ About Chess Arena</button>
 <button class="big" id="rl">📖 Rules of Chess</button>
 <button class="big" id="rsm" hidden>▶ Resume your online game</button>
 <button class="big" id="onb">🌐 Play online</button>
@@ -419,6 +420,8 @@ async function sfSpeed(){if(SF.st!='ready')return;dlg('Testing engine speed…\n
  let t=0;for(const f of F){const a=performance.now();await sfGo(f,{skill:20,depth:RVD,multipv:2,newgame:true});t+=performance.now()-a}
  out.push('Game review: '+Math.round(t/F.length)+' ms per move');
  dlg(SF.name+'\n\n'+out.join('\n')+'\n\n(Easy and Medium also wait about half a second so moves do not appear instantly.)',[['OK']])}
+const APP_VER='1.4.0',APP_DATE='4 Dec 2026',APP_KIND='Online';
+$('abt').onclick=()=>dlg('♞ CHESS ARENA\nVersion '+APP_VER+' ('+APP_KIND+')\nUpdated: '+APP_DATE+'\n\nA product of AKK Technologies\n\n'+(typeof SF!='undefined'&&SF.st=='ready'?'Engine: '+SF.name+' ✓':'Engine: built-in')+'\nRules engine: chess.js\nStockfish is free software (GNU GPL v3), via Stockfish.js by Nathan Rugg.\n\n© 2026 AKK Technologies',[['OK']]);
 setTimeout(sfInit,800);$('sft').onclick=sfSpeed;
 function aiMoveBuiltin(){busy=true;render();setTimeout(()=>{const d=LV[lv][1],ms=g.moves({verbose:true}).sort(ord);let best=ms[0],bs=1e9;dl=Date.now()+(d>=3?2500:d==2?1200:400);ab=false;nn=0;
 const mxd=d>=3?5:d;let pm=ms;
